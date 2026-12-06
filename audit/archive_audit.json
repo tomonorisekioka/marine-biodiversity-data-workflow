@@ -1,0 +1,24 @@
+{
+  "obis_rows": 40658,
+  "obis_observed_datasets": 49,
+  "obis_metadata_rows": 200,
+  "obis_metadata_unique_ids": 109,
+  "obis_missing_metadata_ids": 49,
+  "gbif_rows": 427106,
+  "gbif_datasets": 462,
+  "gbif_licenses": {
+    "CC_BY_NC_4_0": 250373,
+    "CC_BY_4_0": 95409,
+    "CC0_1_0": 81324
+  },
+  "marine_rows": 150021,
+  "marine_sources": {
+    "GBIF": 120610,
+    "OBIS": 29411
+  },
+  "missing_species": 81643,
+  "missing_year": 0,
+  "species_year_rows": 68378,
+  "deduplicated_rows": 43050,
+  "obis_records_missing_datasetID": 25787
+}

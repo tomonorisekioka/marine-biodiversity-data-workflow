@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Exploring marine biodiversity data",
+    "subtitle": "Biogeography with generative AI, R and QGIS | Teaching material v0.23",
+    "output": "index_en.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "workflow",
+      "label": "Analysis workflow"
+    }
+  ],
+  "mainPath": [
+    "plan",
+    "retrieve",
+    "spatial",
+    "qc",
+    "analysis",
+    "map"
+  ],
+  "nodes": [
+    {
+      "id": "plan",
+      "lane": "workflow",
+      "col": 0,
+      "type": "frontend",
+      "label": "ChatGPT",
+      "sublabel": "Query design and R code",
+      "explanation": "Start with a small retrieval of Amphipoda in 2025. Then expand to Amphipoda, Isopoda and Tanaidacea worldwide in 2023–2025. Confirm before bulk retrieval and never share credentials."
+    },
+    {
+      "id": "retrieve",
+      "lane": "workflow",
+      "col": 1,
+      "type": "backend",
+      "label": "R: retrieval & merging",
+      "sublabel": "robis / rgbif",
+      "explanation": "scripts/01_acquire_merge.R is the historical demo using robis and rgbif 3.8.5. Previously downloaded data can be extracted separately. GBIF download ID: 0045170-260806074905277. Preserve sources and citations."
+    },
+    {
+      "id": "spatial",
+      "lane": "workflow",
+      "col": 2,
+      "type": "frontend",
+      "label": "QGIS: spatial QC",
+      "sublabel": "Marine filtering & temperature",
+      "explanation": "Display the merged CSV in EPSG:4326 and extract points intersecting Natural Earth Ocean. The supplied marine GeoPackage contains 150,021 points. Attach Bio-ORACLE bottom temperature as temperature1. Reference: Bio-ORACLE v3.0 available at the workshop (4 September 2026; Assis et al., 2024, DOI: 10.1111/geb.13813). The exact original raster and release remain unconfirmed."
+    },
+    {
+      "id": "qc",
+      "lane": "workflow",
+      "col": 3,
+      "type": "security",
+      "label": "R: quality control",
+      "sublabel": "Missing values, names & repeats",
+      "explanation": "scripts/02_marine_qc.R diagnoses and processes marine records. Inspect literal NA, year, species, and repeated species-coordinate-year combinations. The final aggregation may combine independent samples and does not establish true duplicates. The workshop also included checks immediately after merging."
+    },
+    {
+      "id": "analysis",
+      "lane": "workflow",
+      "col": 4,
+      "type": "backend",
+      "label": "R: assemblage analysis",
+      "sublabel": "5° cells / 15 clusters",
+      "explanation": "scripts/03_cluster_k15.R uses QGIS_checked_temp.gpkg (not recovered). Use 5° × 5° cells, at least five species, species presence/absence, Jaccard, UPGMA and k=15. Compare median temperatures per cell. Exploratory example; no claim of optimal settings."
+    },
+    {
+      "id": "map",
+      "lane": "workflow",
+      "col": 5,
+      "type": "frontend",
+      "label": "QGIS: visualization",
+      "sublabel": "Global cluster distribution",
+      "explanation": "Open cluster_grid_5deg_k15.gpkg polygons in QGIS and categorize by cluster. R outputs a dendrogram, global map and temperature boxplot. GeoPackage export was added for this tutorial."
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "retrieve"
+    },
+    {
+      "from": "retrieve",
+      "to": "spatial"
+    },
+    {
+      "from": "spatial",
+      "to": "qc"
+    },
+    {
+      "from": "qc",
+      "to": "analysis"
+    },
+    {
+      "from": "analysis",
+      "to": "map"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Stage 1: start small",
+      "items": [
+        "Retrieve Amphipoda occurrence records from OBIS and GBIF using R.",
+        "Use a small 2025 sample to check that retrieval works and inspect the records.",
+        "After success, expand to three groups and 2023–2025."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Previously downloaded data",
+      "items": [
+        "OBIS and GBIF merged: 467,764 records",
+        "After marine filtering: 150,021 records",
+        "Preserve original data and citations."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Tutorial files",
+      "items": [
+        "README.md",
+        "scripts/01_acquire_merge.R → 02_marine_qc.R → 03_cluster_k15.R (including QGIS steps)",
+        "Keep originals separate from edited versions. Temperature-enriched input has not been recovered."
+      ]
+    }
+  ]
+}
