@@ -3,7 +3,7 @@
   "use strict";
   const frame = document.getElementById("lesson-frame");
   const key = "ts-analytics-consent-v1";
-  let opened = false, observer = null, view = null;
+  let opened = false, observer = null, view = null, attachedDoc = null;
   function allowed() {
     try { return localStorage.getItem(key) === "yes" && typeof window.siteAnalyticsEvent === "function"; }
     catch (_) { return false; }
@@ -14,10 +14,12 @@
     return true;
   }
   function attach() {
+    let doc;
+    try { doc = frame.contentDocument; } catch (_) { doc = null; }
+    if (doc && doc === attachedDoc) return;
     if (observer) observer.disconnect();
     view = null;
-    let doc;
-    try { doc = frame.contentDocument; } catch (_) { return; }
+    attachedDoc = doc;
     if (!doc) return;
     const drawer = doc.getElementById("lesson-drawer");
     if (!drawer) return;
