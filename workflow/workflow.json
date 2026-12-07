@@ -542,17 +542,17 @@
       "col": 2,
       "type": "frontend",
       "label": "地図上で確認・抽出",
-      "sublabel": "CSV → 海域・水温",
-      "explanation": "使用ツール: QGIS. 統合CSVをEPSG:4326で表示し、Natural Earth Oceanによる場所抽出を行う。提供済み海域GeoPackageは150,021点。Bio-ORACLE底層水温をポイントに付加し、temperature1として保存する。参照バージョンは自由集会当時（2026年9月4日）のBio-ORACLE v3.0（Assis et al., 2024; DOI: 10.1111/geb.13813）。実際に使用した温度ラスタのファイル・厳密な版は未確認。"
+      "sublabel": "CSV → 海域データ",
+      "explanation": "使用ツール: QGIS. 統合CSVをEPSG:4326で表示し、Natural Earth Oceanによる場所抽出を行う。提供済み海域GeoPackageは150,021点。Bio-ORACLE底層水温をポイントに付加し、temperature1として保存する。参照バージョンは自由集会当時（2026年9月4日）のBio-ORACLE v3.0（Assis et al., 2024; DOI: 10.1111/geb.13813）。実際に使用した温度ラスタのファイル・厳密な版は未確認。 水温付加は工程04で行う。"
     },
     {
       "id": "qc",
       "lane": "workflow",
       "col": 3,
       "type": "security",
-      "label": "データを整える",
-      "sublabel": "海域 → QC済み",
-      "explanation": "使用ツール: R. scripts/02_marine_qc.R は海域抽出済みデータの診断・整理用。文字列NA、year、species、同種・同座標・同年の反復を確認する。最後の集約は独立採集もまとめる簡易化で、真の重複判定ではない。台本では統合直後にも診断する。"
+      "label": "整理・水温付加",
+      "sublabel": "海域 → QC・水温",
+      "explanation": "使用ツール: R / QGIS. scripts/02_marine_qc.R は海域抽出済みデータの診断・整理用。文字列NA、year、species、同種・同座標・同年の反復を確認する。最後の集約は独立採集もまとめる簡易化で、真の重複判定ではない。台本では統合直後にも診断する。 QGISで底層水温を付加する。"
     },
     {
       "id": "analysis",
