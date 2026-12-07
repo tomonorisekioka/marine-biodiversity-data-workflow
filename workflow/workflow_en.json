@@ -31,7 +31,7 @@
       "lane": "workflow",
       "col": 0,
       "type": "frontend",
-      "label": "ChatGPT",
+      "label": "Generative AI",
       "sublabel": "Query design and R code",
       "explanation": "Start with a small retrieval of Amphipoda in 2025. Then expand to Amphipoda, Isopoda and Tanaidacea worldwide in 2023–2025. Confirm before bulk retrieval and never share credentials."
     },

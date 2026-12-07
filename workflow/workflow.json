@@ -523,7 +523,7 @@
       "lane": "workflow",
       "col": 0,
       "type": "frontend",
-      "label": "ChatGPT",
+      "label": "Generative AI",
       "sublabel": "取得条件・Rコード",
       "explanation": "① Amphipoda・2025年の少量取得から始める。② Amphipoda / Isopoda / Tanaidacea の全球2023–2025年へ拡張。大量取得の実行前に確認し、認証情報は共有しない。"
     },
