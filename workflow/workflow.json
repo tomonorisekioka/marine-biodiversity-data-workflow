@@ -506,7 +506,7 @@
   "lanes": [
     {
       "id": "workflow",
-      "label": "解析ワークフロー"
+      "label": "データの流れ"
     }
   ],
   "mainPath": [
@@ -523,54 +523,54 @@
       "lane": "workflow",
       "col": 0,
       "type": "frontend",
-      "label": "Generative AI",
-      "sublabel": "取得条件・Rコード",
-      "explanation": "① Amphipoda・2025年の少量取得から始める。② Amphipoda / Isopoda / Tanaidacea の全球2023–2025年へ拡張。大量取得の実行前に確認し、認証情報は共有しない。"
+      "label": "進め方を決める",
+      "sublabel": "質問 → Rコード",
+      "explanation": "使用ツール: Generative AI. ① Amphipoda・2025年の少量取得から始める。② Amphipoda / Isopoda / Tanaidacea の全球2023–2025年へ拡張。大量取得の実行前に確認し、認証情報は共有しない。"
     },
     {
       "id": "retrieve",
       "lane": "workflow",
       "col": 1,
       "type": "backend",
-      "label": "R：取得・統合",
-      "sublabel": "robis / rgbif",
-      "explanation": "scripts/01_acquire_merge.R。robis と rgbif 3.8.5 を用いる歴史的デモ。取得済みデータは別途展開して使用できる。GBIF download ID: 0045170-260806074905277。原典・引用情報を保持する。"
+      "label": "出現記録の取得・統合",
+      "sublabel": "OBIS/GBIF → CSV",
+      "explanation": "使用ツール: R. scripts/01_acquire_merge.R。robis と rgbif 3.8.5 を用いる歴史的デモ。取得済みデータは別途展開して使用できる。GBIF download ID: 0045170-260806074905277。原典・引用情報を保持する。"
     },
     {
       "id": "spatial",
       "lane": "workflow",
       "col": 2,
       "type": "frontend",
-      "label": "QGIS：空間確認",
-      "sublabel": "海域抽出・水温",
-      "explanation": "統合CSVをEPSG:4326で表示し、Natural Earth Oceanによる場所抽出を行う。提供済み海域GeoPackageは150,021点。Bio-ORACLE底層水温をポイントに付加し、temperature1として保存する。参照バージョンは自由集会当時（2026年9月4日）のBio-ORACLE v3.0（Assis et al., 2024; DOI: 10.1111/geb.13813）。実際に使用した温度ラスタのファイル・厳密な版は未確認。"
+      "label": "地図上で確認・抽出",
+      "sublabel": "CSV → 海域・水温",
+      "explanation": "使用ツール: QGIS. 統合CSVをEPSG:4326で表示し、Natural Earth Oceanによる場所抽出を行う。提供済み海域GeoPackageは150,021点。Bio-ORACLE底層水温をポイントに付加し、temperature1として保存する。参照バージョンは自由集会当時（2026年9月4日）のBio-ORACLE v3.0（Assis et al., 2024; DOI: 10.1111/geb.13813）。実際に使用した温度ラスタのファイル・厳密な版は未確認。"
     },
     {
       "id": "qc",
       "lane": "workflow",
       "col": 3,
       "type": "security",
-      "label": "R：品質管理",
-      "sublabel": "欠損・種名・重複",
-      "explanation": "scripts/02_marine_qc.R は海域抽出済みデータの診断・整理用。文字列NA、year、species、同種・同座標・同年の反復を確認する。最後の集約は独立採集もまとめる簡易化で、真の重複判定ではない。台本では統合直後にも診断する。"
+      "label": "データを整える",
+      "sublabel": "海域 → QC済み",
+      "explanation": "使用ツール: R. scripts/02_marine_qc.R は海域抽出済みデータの診断・整理用。文字列NA、year、species、同種・同座標・同年の反復を確認する。最後の集約は独立採集もまとめる簡易化で、真の重複判定ではない。台本では統合直後にも診断する。"
     },
     {
       "id": "analysis",
       "lane": "workflow",
       "col": 4,
       "type": "backend",
-      "label": "R：群集解析",
-      "sublabel": "5°グリッド・15群",
-      "explanation": "scripts/03_cluster_k15.R。入力は QGIS_checked_temp.gpkg（未回収）。5°×5°、5種以上、species presence/absence、Jaccard、UPGMA、k=15。各グリッドの水温中央値を比較する。探索的デモで最適性は主張しない。"
+      "label": "群集を分類する",
+      "sublabel": "QC済み → 群集分類",
+      "explanation": "使用ツール: R. scripts/03_cluster_k15.R。入力は QGIS_checked_temp.gpkg（未回収）。5°×5°、5種以上、species presence/absence、Jaccard、UPGMA、k=15。各グリッドの水温中央値を比較する。探索的デモで最適性は主張しない。"
     },
     {
       "id": "map",
       "lane": "workflow",
       "col": 5,
       "type": "frontend",
-      "label": "QGIS：可視化",
-      "sublabel": "全球クラスター分布",
-      "explanation": "cluster_grid_5deg_k15.gpkg のポリゴンをQGISで開き、clusterをカテゴリ分類。Rで樹形図、全球分布図、水温箱ひげ図を出力する。GeoPackage出力は今回追加。"
+      "label": "地図化して結果を読む",
+      "sublabel": "群集分類 → 完成図",
+      "explanation": "使用ツール: QGIS. cluster_grid_5deg_k15.gpkg のポリゴンをQGISで開き、clusterをカテゴリ分類。Rで樹形図、全球分布図、水温箱ひげ図を出力する。GeoPackage出力は今回追加。"
     }
   ],
   "edges": [
@@ -598,29 +598,28 @@
   "cards": [
     {
       "dot": "cyan",
-      "title": "工程1：まず小さく試す",
+      "title": "この図の読み方",
       "items": [
-        "Rを使い、OBISとGBIFから端脚目（Amphipoda）の出現データを取得する。",
-        "2025年の少量データで動作確認し、件数や中身を確認する。",
-        "成功後、3分類群・2023–2025年に拡張する。"
+        "各工程に作業内容・使用ツール・入力 → 出力を示す。",
+        "好きな生成AIにコードや操作方法を聞き、自分で実行・確認する。"
       ]
     },
     {
       "dot": "emerald",
-      "title": "事前取得データ",
+      "title": "データの変化",
       "items": [
-        "OBISとGBIFの統合：467,764件",
-        "海域抽出後：150,021件",
-        "元データ・引用情報を保持する。"
+        "OBIS・GBIF → 統合CSV（467,764件）",
+        "統合CSV → 海域GeoPackage（150,021件）",
+        "海域データ → 水温付きQC済みデータ"
       ]
     },
     {
       "dot": "cyan",
-      "title": "教材のファイル",
+      "title": "最終的に得られるもの",
       "items": [
-        "README.md",
-        "scripts/01_acquire_merge.R → 02_marine_qc.R → 03_cluster_k15.R（QGIS操作を含む）",
-        "原典と編集版を分けて保管。水温付加済み入力は未回収。"
+        "15群の全球分布図・樹形図",
+        "底層水温の箱ひげ図・要約CSV・QGIS用GeoPackage",
+        "元データ・出典・引用情報を保持する。"
       ]
     }
   ]
