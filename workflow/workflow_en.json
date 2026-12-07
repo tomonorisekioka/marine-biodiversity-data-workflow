@@ -50,17 +50,17 @@
       "col": 2,
       "type": "frontend",
       "label": "Map & filter records",
-      "sublabel": "CSV → marine + temp.",
-      "explanation": "Tool: QGIS. Display the merged CSV in EPSG:4326 and extract points intersecting Natural Earth Ocean. The supplied marine GeoPackage contains 150,021 points. Attach Bio-ORACLE bottom temperature as temperature1. Reference: Bio-ORACLE v3.0 available at the workshop (4 September 2026; Assis et al., 2024, DOI: 10.1111/geb.13813). The exact original raster and release remain unconfirmed."
+      "sublabel": "CSV → marine data",
+      "explanation": "Tool: QGIS. Display the merged CSV in EPSG:4326 and extract points intersecting Natural Earth Ocean. The supplied marine GeoPackage contains 150,021 points. Attach Bio-ORACLE bottom temperature as temperature1. Reference: Bio-ORACLE v3.0 available at the workshop (4 September 2026; Assis et al., 2024, DOI: 10.1111/geb.13813). The exact original raster and release remain unconfirmed. Temperature sampling is performed in stage 04."
     },
     {
       "id": "qc",
       "lane": "workflow",
       "col": 3,
       "type": "security",
-      "label": "Clean records",
-      "sublabel": "Marine → QC data",
-      "explanation": "Tool: R. scripts/02_marine_qc.R diagnoses and processes marine records. Inspect literal NA, year, species, and repeated species-coordinate-year combinations. The final aggregation may combine independent samples and does not establish true duplicates. The workshop also included checks immediately after merging."
+      "label": "Clean & enrich",
+      "sublabel": "Marine → QC + temp.",
+      "explanation": "Tool: R / QGIS. scripts/02_marine_qc.R diagnoses and processes marine records. Inspect literal NA, year, species, and repeated species-coordinate-year combinations. The final aggregation may combine independent samples and does not establish true duplicates. The workshop also included checks immediately after merging. Attach bottom temperature in QGIS."
     },
     {
       "id": "analysis",
