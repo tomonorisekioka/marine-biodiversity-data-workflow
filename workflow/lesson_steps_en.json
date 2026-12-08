@@ -4,9 +4,9 @@
     "title": "01 | Design the query and prepare your environment",
     "inputs": "R, QGIS and an AI assistant. A GBIF account is needed for bulk retrieval.",
     "steps": [
-      "Ask AI how to set up the environment, install software and set the working directory. Then prepare them.",
+      "Ask AI how to set up the environment, install software and set the working folder. Then prepare them.",
       "Ask AI to generate a small retrieval script for Amphipoda in 2025. Create an R Script in RStudio just once, paste and run the code, retrieve records and inspect counts, fields and coordinates.",
-      "Once the small retrieval succeeds, ask AI to expand to the three taxonomic groups and 2023–2025. Do not paste credentials into AI."
+      "Once the small retrieval succeeds, ask AI to expand to the three taxonomic groups and 2023–2025. Do not paste login details into AI."
     ],
     "snippets": [
       {
@@ -24,9 +24,9 @@
     "guide": [
       {
         "heading": "Prepare your working folder",
-        "action": "Extract the entire tutorial ZIP. Open the extracted benthos_catalogue_draft folder and check that README.md, scripts and workflow are at the same level. If you have the previously downloaded data ZIP, extract it into this folder.",
+        "action": "Extract the entire tutorial ZIP. Open the extracted lesson folder and check that README.md, scripts and workflow are at the same level. If you have the previously downloaded data ZIP, extract it into this folder.",
         "check": "Check that scripts/01_acquire_merge.R exists. If you extracted the data, bigdata_demo_output should be at the same level as scripts.",
-        "trouble": "If you see two nested bigdata_demo_output folders, move the inner folder directly into the tutorial root.",
+        "trouble": "If you see two nested bigdata_demo_output folders, move the inner folder into the folder containing START_HERE_EN.html.",
         "code": "",
         "ai_prompt": "I use RStudio . I want to use the extracted tutorial folder as my working folder and keep the original data and scripts organized separately. Please show a beginner how to check the folder structure.",
         "ai_action": "Open the extracted tutorial folder and check that README.md and the scripts folder are present."
@@ -41,28 +41,28 @@
         "ai_action": "Follow the AI instructions to install R, then RStudio, and QGIS. Open both programs and run 1+1 in the RStudio Console."
       },
       {
-        "heading": "Set the R working directory",
+        "heading": "Set the R working folder",
         "action": "In RStudio, choose Session → Set Working Directory → Choose Directory, then select the folder containing README.md. If using R alone, use setwd() to select the same folder.",
-        "check": "getwd() shows the tutorial root, and file.exists() returns TRUE.",
-        "trouble": "When typing a Windows path manually, use forward slashes (/). Do not use a location inside the ZIP archive as the working directory.",
+        "check": "getwd() shows the folder containing START_HERE_EN.html, and file.exists() returns TRUE.",
+        "trouble": "When typing a Windows file or folder location manually, use forward slashes (/). Do not use a location inside the ZIP archive as the working folder.",
         "code": "getwd()\nfile.exists(\"scripts/01_acquire_merge.R\")",
         "ai_prompt": "I want to set the extracted tutorial folder as my working directory in RStudio. Please show me the menu steps and how to verify the setting with getwd().",
-        "ai_action": "In RStudio, choose Session → Set Working Directory → Choose Directory and select the tutorial root. Run getwd() in the Console."
+        "ai_action": "In RStudio, choose Session → Set Working Directory → Choose Directory and select the folder containing START_HERE_EN.html. Run getwd() in the Console."
       },
       {
         "heading": "Install the required packages",
         "action": "Run install.packages() in the Console. The first installation may take some time. Once finished, run the environment check script.",
         "check": "All installed values are TRUE, and the rgbif version is displayed.",
-        "trouble": "If installation fails for sf or another package, identify the package named in the error first. rgbif 3.8.5 was the reference version at the workshop; newer versions may use a different API. Check the differences rather than changing versions blindly.",
+        "trouble": "If installation fails for sf or another package, identify the package named in the error first. rgbif 3.8.5 was the reference version at the workshop; newer versions may use a different way of requesting data in code. Check the differences rather than changing versions blindly.",
         "code": "install.packages(c(\"robis\", \"rgbif\", \"dplyr\", \"readr\", \"sf\", \"ggplot2\", \"stringr\", \"tidyr\", \"vegan\", \"maps\"))\nsource(\"scripts/check_environment.R\")",
         "ai_prompt": "I want to prepare R to retrieve data from OBIS and GBIF. Give me commands to install the required packages, including robis and rgbif, and check their versions. The tutorial's reference version is rgbif 3.8.5. Install/check robis, rgbif, dplyr, readr, sf, ggplot2, stringr, tidyr, vegan and maps.",
         "ai_action": "Ask AI for installation commands and run them in the Console. Check the installed packages and their versions."
       },
       {
         "heading": "Try a small retrieval with AI",
-        "action": "Send the example request in the main instructions to your preferred AI. Check that the proposed code targets Amphipoda in 2025 and limits the amount retrieved. Run the relevant lines in your R Script. Check arguments to the proposed retrieval functions using R help (e.g., ?robis::occurrence).",
+        "action": "Send the example request in the main instructions to your preferred AI. Check that the proposed code targets Amphipoda in 2025 and limits the amount retrieved. Run the relevant lines in your R Script. Check the settings used in the proposed retrieval code using R help (e.g., ?robis::occurrence).",
         "check": "You can inspect the record count, column names and coordinates. If there are zero records, check the query and internet connection.",
-        "trouble": "If the AI proposes a bulk download, do not run it yet; ask it to restrict the retrieval to a small sample. Never share your credentials.",
+        "trouble": "If the AI proposes a bulk download, do not run it yet; ask it to restrict the retrieval to a small sample. Never share your login details.",
         "code": "",
         "ai_prompt": "I want to use R to retrieve a small sample of 2025 Amphipoda occurrence records from OBIS and GBIF. First show me how to check my robis and rgbif versions. Please generate an R script for a small retrieval (not a bulk download), checking counts, column names and coordinates, and saving a CSV. Explain the execution order for someone new to RStudio.",
         "ai_action": "Ask AI for small-sample retrieval code. Only this first time, choose File → New File → R Script, paste the code, select the relevant lines and click Run."
@@ -72,11 +72,11 @@
   {
     "id": "retrieve",
     "title": "02 | Retrieve and merge data in R",
-    "inputs": "Tutorial root; optional practice_data_v02.zip or GBIF credentials for new retrieval.",
+    "inputs": "Tutorial root; optional practice_data_v02.zip or GBIF login details for new retrieval.",
     "steps": [
       "Choose the new-retrieval route or extract the optional practice data and resume at stage 03 or 04.",
-      "For a new retrieval, ask AI how to set up GBIF credentials and save them only in your local .Renviron file.",
-      "Ask AI to generate a retrieval script. Paste it into your existing R Script, review the query and download flags, then run it.",
+      "For a new retrieval, ask AI how to set up GBIF login details and save them only in your local .Renviron file.",
+      "Ask AI to generate a retrieval script. Paste it into your existing R Script, review the query and settings that control downloads, then run it.",
       "Tell AI the filenames and ask for merging and QC diagnostic code. Run it in RStudio and check CSV/RDS files, counts and provenance."
     ],
     "snippets": [
@@ -103,9 +103,9 @@
     "guide": [
       {
         "heading": "Choose a route: retrieve or use practice data",
-        "action": "The extracted folder must be tutorial root/bigdata_demo_output/. Open its README and DATA_LICENSES.md. Use the existing inputs without running 01_acquire_merge.R. The data are for noncommercial practice; the original raster is not included.",
+        "action": "The extracted folder must be bigdata_demo_output inside the folder containing START_HERE_EN.html. Open its README and DATA_LICENSES.md. Use the existing inputs without running 01_acquire_merge.R. The data are for noncommercial practice; the original raster is not included.",
         "check": "Either choose new retrieval or confirm that the CSV/GeoPackage exists in bigdata_demo_output/.",
-        "trouble": "If both values are FALSE, extract the data ZIP inside the tutorial root. Avoid double nesting. For a fresh retrieval, use a separate copy.",
+        "trouble": "If both values are FALSE, extract the data ZIP inside the folder containing START_HERE_EN.html. Do not put one bigdata_demo_output folder inside another. For a fresh retrieval, use a separate copy.",
         "code": "file.exists(file.path(\"bigdata_demo_output\", c(\"OBIS_GBIF_Peracarida_2023_2025_raw_merged.csv\", \"OBIS_GBIF_Peracarida_2023_2025_marine.gpkg\")))",
         "ai_prompt": "Help me confirm the tutorial working directory and whether the merged CSV or marine GeoPackage exists in bigdata_demo_output. If it does, tell me which stage to resume from; otherwise guide me through a new retrieval.",
         "ai_action": "Download practice_data_v02.zip from the same release as the lesson. Extract it inside the tutorial folder (next to START_HERE.html). Use the buttons above to start at stage 03 with the merged CSV or stage 04 with the marine GeoPackage. No GBIF registration is needed for this route. For new retrieval, continue below in a fresh copy of the tutorial folder."
@@ -117,22 +117,22 @@
         "trouble": "If a check is FALSE, make sure the file is not named .Renviron.txt, that it was saved and that R was restarted.",
         "code": "file.edit(\"~/.Renviron\")\n# Enter the following three lines in the file using your own values (not in the Console)\n# GBIF_USER=\"your_username\"\n# GBIF_PWD=\"your_password\"\n# GBIF_EMAIL=\"your_email@example.com\"\n# After restarting R:\nnzchar(Sys.getenv(c(\"GBIF_USER\", \"GBIF_PWD\", \"GBIF_EMAIL\")))",
         "ai_prompt": "Show me how to set up an account for GBIF bulk downloads. Explain how to save credentials locally in .Renviron without sharing them with AI, and give me R code to check whether they are set without revealing their values.",
-        "ai_action": "Create a free GBIF account and follow AI instructions to store credentials locally in .Renviron. Restart RStudio and check only whether the values are set."
+        "ai_action": "Create a free GBIF account and follow AI instructions to store login details on your own computer in .Renviron. Restart RStudio and check only whether the values are set."
       },
       {
-        "heading": "Check retrieval settings and download flags",
+        "heading": "Check retrieval settings and settings that control downloads",
         "action": "Open scripts/01_acquire_merge.R in RStudio. Check that TAXA, START_DATE and END_DATE cover the three groups and 2023–2025. Set the necessary RUN_OBIS_DOWNLOAD / RUN_GBIF_DOWNLOAD flags to TRUE and save only if you intend to perform a new retrieval. This describes the supplied reference script; if using AI-generated code, check the equivalent settings in that code.",
-        "check": "The query and bigdata_demo_output directory match your intentions. GBIF requests require coordinates, PRESENT records and exclusion of fossils.",
-        "trouble": "With both download flags FALSE, the reference script uses local input files only. Check GBIF_LOCAL_INPUT and the three OBIS CSV files. The reference download branch targets rgbif 3.8.5.",
+        "check": "The query and bigdata_demo_folder where the results are saved match your intentions. GBIF requests require coordinates, PRESENT records and exclusion of fossils.",
+        "trouble": "With both settings that control downloads FALSE, the reference script uses files already saved on your computer only. Check GBIF_LOCAL_INPUT and the three OBIS CSV files. The reference download branch targets rgbif 3.8.5.",
         "code": "",
         "ai_prompt": "Create an R script to retrieve global occurrence records of Amphipoda, Isopoda and Tanaidacea from OBIS and GBIF in 2023–2025. First check my robis/rgbif versions. For GBIF, require coordinates and PRESENT records, and exclude fossil specimens. Save original data and provenance, and add a confirmation step before bulk retrieval. Preserve dataset_id, id, datasetKey, gbifID, publishingOrgKey, rightsHolder and original license and attribution fields when available.",
         "ai_action": "Ask AI for retrieval code for three orders in 2023–2025. Check the query and output location, then add the code to your existing R Script. Do not start bulk retrieval yet."
       },
       {
         "heading": "Run the code and inspect the output",
-        "action": "To run the reference script, use source() in the Console. Bulk retrieval can take time; wait until GBIF has prepared the download. Check the output directory and read only the first few rows of the merged CSV in R.",
-        "check": "The historical snapshot contains 40,658 OBIS records, 427,106 GBIF records and 467,764 merged records. New retrieval counts may differ.",
-        "trouble": "Check the first error. For a local GBIF ZIP, set GBIF_LOCAL_INPUT to its actual path. Missing input files stop the merge; do not silently omit a database or order.",
+        "action": "To run the reference script, use source() in the Console. Bulk retrieval can take time; wait until GBIF has prepared the download. Check the folder where the results are saved and read only the first few rows of the merged CSV in R.",
+        "check": "The saved example dataset contains 40,658 OBIS records, 427,106 GBIF records and 467,764 merged records. New retrieval counts may differ.",
+        "trouble": "Check the first error. For a local GBIF ZIP, set GBIF_LOCAL_INPUT to its actual file location and name. Missing input files stop the merge; do not silently omit a database or order.",
         "code": "source(\"scripts/01_acquire_merge.R\")\nlist.files(\"bigdata_demo_output\")\nx <- readr::read_csv(\"bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_raw_merged.csv\", n_max=10, show_col_types=FALSE)\nnames(x)\nprint(x)",
         "ai_prompt": "Ask me to list my downloaded files if needed. Give me code to merge OBIS and GBIF, preserve the originals, diagnose missing values, scientific names, dates and possible repeated records, and output a QGIS-ready CSV and RDS. Show how to check differences in column names or types. Save the merged CSV as bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_raw_merged.csv and RDS with the same stem. Keep species, scientificName, year, eventDate, source, decimalLongitude and decimalLatitude; retain available provenance identifiers. Keep dataset_id, id, datasetKey, gbifID, publishingOrgKey, rightsHolder and license as text where available; preserve original attribution.",
         "ai_action": "Run the relevant retrieval lines and wait for GBIF to finish preparing the download. Ask AI for merge code and run it to save the merged CSV and RDS. Do not overwrite the supplied practice files; run new retrieval in a fresh lesson folder."
@@ -159,7 +159,7 @@
       "Save a marine GeoPackage and ask AI how to verify the point count and fields."
     ],
     "snippets": [],
-    "output": "Marine GeoPackage: 150,021 points in the historical snapshot. Coastline resolution can lead to misclassification.",
+    "output": "Marine GeoPackage: 150,021 points in the saved example dataset. Coastline resolution can lead to misclassification.",
     "files": [],
     "guide": [
       {
@@ -182,7 +182,7 @@
       },
       {
         "heading": "Load an Ocean polygon",
-        "action": "Drag environment_data/ne_10m_ocean/ne_10m_ocean.shp from the lesson root into QGIS. If absent, download the prepared environmental ZIP (https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and unzip it. Move the extracted environment_data folder into the folder containing START_HERE_EN.html. To retrieve the layer yourself, obtain Ocean v5.1.1 (1:10m) from https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/ and extract it. Keep the .shp and its associated files together.",
+        "action": "Drag environment_data/ne_10m_ocean/ne_10m_ocean.shp from the folder containing START_HERE_EN.html into QGIS. If absent, download the prepared environmental ZIP (https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and unzip it. Move the extracted environment_data folder into the folder containing START_HERE_EN.html. To retrieve the layer yourself, obtain Ocean v5.1.1 (1:10m) from https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/ and extract it. Keep the .shp and its associated files together.",
         "check": "The Ocean layer appears as polygons covering the world's oceans.",
         "trouble": "Check that you have not selected Land or the Coastline line layer. The exact scale used at the workshop is not confirmed, so record the scale of your new download.",
         "code": "",
@@ -215,7 +215,7 @@
     "inputs": "Marine GeoPackage and the lesson Bio-ORACLE mean bottom-temperature GeoTIFF.",
     "steps": [
       "Ask AI for QC code for marine records. Run it in RStudio and check missing values, years, species names and repeated records.",
-      "Ask AI how to load the QC CSV into QGIS and add the points.",
+      "Ask AI how to load the cleaned CSV into QGIS and add the points.",
       "Load the lesson Bio-ORACLE v3.0 mean bottom temperature and ask AI how to sample raster values in QGIS.",
       "Ask AI for code to check the temperature field and analysis input. Save QGIS_checked_temp.gpkg and inspect it in R."
     ],
@@ -239,7 +239,7 @@
     "guide": [
       {
         "heading": "Read marine data in R",
-        "action": "Set the working directory to the tutorial root and confirm that the marine GeoPackage exists before running the reference 02_marine_qc.R script. GBIF authentication is not needed. This describes the supplied reference script; if using AI-generated code, check the equivalent settings in that code.",
+        "action": "Set the working folder to the folder containing START_HERE_EN.html and confirm that the marine GeoPackage exists before running the reference 02_marine_qc.R script. GBIF authentication is not needed. This describes the supplied reference script; if using AI-generated code, check the equivalent settings in that code.",
         "check": "Marine records: 150,021 is the historical input benchmark. The Console reports missing values and counts by taxonomic group.",
         "trouble": "For errors such as cannot open, check getwd() and the filename. For a differently named file, update MARINE_GPKG in the script.",
         "code": "file.exists(\"bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine.gpkg\")\nsource(\"scripts/02_marine_qc.R\")",
@@ -248,25 +248,25 @@
       },
       {
         "heading": "Inspect missing values and repeated records",
-        "action": "Check Missing values after normalization and Duplicate removal summary in the Console. Convert literal NA strings to missing values, extract missing years from the first four digits of eventDate, and retain records with species and year. Collapse records with identical species, coordinates and year to one record.",
+        "action": "Check Missing values after normalization and Duplicate removal summary in the Console. Convert the text NA to missing values, extract missing years from the first four digits of eventDate, and retain records with species and year. Collapse records with identical species, coordinates and year to one record.",
         "check": "The independent Python audit found 68,378 records after filtering for species and year, and 43,050 after collapsing.",
-        "trouble": "Identical species, coordinates and year can occur in independent samples. This is a teaching-oriented aggregation, not proof of duplicate records. If counts differ, check the input, missing-value conventions and grouping key.",
+        "trouble": "Identical species, coordinates and year can occur in independent samples. This is a teaching-oriented aggregation, not proof of duplicate records. If counts differ, check the input, how missing values are represented and which records are grouped together.",
         "code": "",
         "ai_prompt": "Give me R code to normalize literal NA strings, fill missing years from eventDate, exclude records lacking species or year, and collapse identical species-coordinate-year combinations. Report counts and exclusion reasons at each step and explain why collapsing is not proof of duplication. Save QC CSV and RDS under new filenames. Save the QC CSV as bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine_species_deduplicated.csv, with an RDS of the same stem; retain coordinates, species and provenance.",
-        "ai_action": "Ask AI for code to normalize missing values, recover years, retain species-level records and collapse identical species-coordinate-year combinations. Run it and save a QC CSV/RDS."
+        "ai_action": "Ask AI for code to normalize missing values, recover years, retain species-level records and collapse identical species-coordinate-year combinations. Run it and save a cleaned CSV/RDS."
       },
       {
-        "heading": "Load the QC CSV back into QGIS",
-        "action": "Use the same delimited-text layer procedure as in stage 03, selecting the QC CSV. Set X = decimalLongitude, Y = decimalLatitude and EPSG:4326.",
-        "check": "QC points are displayed and species and coordinate fields remain.",
+        "heading": "Load the cleaned CSV back into QGIS",
+        "action": "Use the same delimited-text layer procedure as in stage 03, selecting the cleaned CSV. Set X = decimalLongitude, Y = decimalLatitude and EPSG:4326.",
+        "check": "cleaned occurrence points are displayed and species and coordinate fields remain.",
         "trouble": "The CSV name ends in marine_species_deduplicated.csv. Do not confuse it with the original raw_merged.csv.",
         "code": "file.exists(\"bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine_species_deduplicated.csv\")",
         "ai_prompt": "I want to add the QC CSV bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine_species_deduplicated.csv to QGIS as a point layer. Explain how to set the coordinate fields and EPSG:4326, and check missing values and counts.",
-        "ai_action": "Add the QC CSV as a point layer in the same way as stage 03."
+        "ai_action": "Add the cleaned CSV as a point layer in the same way as stage 03."
       },
       {
         "heading": "Prepare a bottom-temperature raster",
-        "action": "Add environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif from the lesson root to QGIS. Bio-ORACLE v3.0, thetao_mean, depthMean, 2010s baseline, 0.05°, EPSG:4326. Check the extent and bands in Properties → Information. If absent, download the prepared environmental ZIP (https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and unzip it. Move the extracted environment_data folder into the folder containing START_HERE_EN.html. To retrieve the layer yourself, use the official graphical download interface at https://www.bio-oracle.org/. For settings and the technical ERDDAP fallback, see docs/bio_oracle_reference.md.",
+        "action": "Add environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif from the folder containing START_HERE_EN.html to QGIS. Bio-ORACLE v3.0, thetao_mean, depthMean, 2010s baseline, 0.05°, EPSG:4326. Check the extent and bands in Properties → Information. If absent, download the prepared environmental ZIP (https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and unzip it. Move the extracted environment_data folder into the folder containing START_HERE_EN.html. To retrieve the layer yourself, use the official graphical download interface at https://www.bio-oracle.org/. For settings and the technical ERDDAP fallback, see docs/bio_oracle_reference.md.",
         "check": "Confirm that this is bottom rather than surface temperature and that the units are degrees Celsius.",
         "trouble": "The original workshop raster has not been recovered. Use the newly retrieved lesson data. Do not replace missing values with zero; use the numeric GeoTIFF, not ERDDAP's .geotif image export.",
         "code": "",
@@ -275,21 +275,21 @@
       },
       {
         "heading": "Attach temperature to points",
-        "action": "Search the Processing Toolbox for Sample raster values. Use the QC point layer as input and bottom temperature as the raster. Set the output column prefix to temperature and run. If needed, use the Field Calculator to create a numeric temperature1 field referencing the sampled temperature field.",
+        "action": "Search the Processing Toolbox for Sample raster values. Use the cleaned occurrence point layer as input and bottom temperature as the raster. Set the start of the new column name to temperature and run. If needed, use the Field Calculator to create a temperature1 column that stores numbers referencing the sampled temperature field.",
         "check": "The attribute table contains temperature1 with numeric values for marine points. Check the number of missing values as well.",
-        "trouble": "If there are many NULL values, check raster extent, CRS, NoData and coastal points. Do not replace missing values with 0°C. For multiple bands, use the intended band.",
+        "trouble": "If there are many NULL values, check area covered by the raster, CRS, areas with no data (NoData) and coastal points. Do not replace missing values with 0°C. For multiple bands, use the intended band.",
         "code": "",
         "ai_prompt": "I want to attach Bio-ORACLE bottom temperature to QC occurrence points in QGIS. Show the Sample raster values procedure and how to check the numeric temperature1 field, missing values and units.",
-        "ai_action": "Use Sample raster values in the Processing Toolbox to attach bottom temperature to QC points. Check that temperature1 is numeric."
+        "ai_action": "Use Sample raster values in the Processing Toolbox to attach bottom temperature to cleaned occurrence points. Check that temperature1 is numeric."
       },
       {
         "heading": "Save the analysis input",
-        "action": "Right-click the temperature-enriched layer → Export → Save Features As. Choose GeoPackage and name it QGIS_checked_temp.gpkg directly in the tutorial root. Set CRS to EPSG:4326. Reopen it in R and check required fields and temperature summaries.",
+        "action": "Right-click the temperature-enriched layer → Export → Save Features As. Choose GeoPackage and name it QGIS_checked_temp.gpkg in the folder containing START_HERE_EN.html. Set CRS to EPSG:4326. Reopen it in R and check required fields and temperature summaries.",
         "check": "The fields species, decimalLongitude, decimalLatitude and temperature1 are present, and temperature is read as numeric.",
-        "trouble": "If the field suffix differs, create the correct field in QGIS. Saving the QGIS project (.qgz) alone does not save the data.",
+        "trouble": "If the number at the end of the column name differs, create the correct field in QGIS. Saving the QGIS project (.qgz) alone does not save the data.",
         "code": "z <- sf::st_read(\"QGIS_checked_temp.gpkg\", quiet=TRUE)\nsetdiff(c(\"species\",\"decimalLongitude\",\"decimalLatitude\",\"temperature1\"), names(z))\nsummary(z$temperature1)\nsum(is.na(z$temperature1))",
         "ai_prompt": "Save my temperature-enriched points as QGIS_checked_temp.gpkg and give me R code to check that species, decimalLongitude, decimalLatitude and temperature1 exist. Show missing temperature counts and the range.",
-        "ai_action": "Save enriched points as QGIS_checked_temp.gpkg in the tutorial root. Ask AI for checking code and run it in the Console."
+        "ai_action": "Save enriched points as QGIS_checked_temp.gpkg in the folder containing START_HERE_EN.html. Ask AI for checking code and run it in the Console."
       }
     ]
   },
@@ -318,7 +318,7 @@
     "guide": [
       {
         "heading": "Check the input and settings",
-        "action": "Confirm that the R working directory is the tutorial root. Open 03_cluster_k15.R and check input_file, grid_size=5, min_species=5 and k_cluster=15. This describes the supplied reference script; if using AI-generated code, check the equivalent settings in that code.",
+        "action": "Confirm that the R working folder is the folder containing START_HERE_EN.html. Open 03_cluster_k15.R and check input_file, grid_size=5, min_species=5 and k_cluster=15. This describes the supplied reference script; if using AI-generated code, check the equivalent settings in that code.",
         "check": "QGIS_checked_temp.gpkg exists and contains the four fields from the previous stage.",
         "trouble": "For filename or column errors, return to the previous stage and fix them. Record any changes you make to the original settings.",
         "code": "file.exists(\"QGIS_checked_temp.gpkg\")",
@@ -336,7 +336,7 @@
       },
       {
         "heading": "Inspect the generated files and results",
-        "action": "In the tutorial root, locate the dendrogram, global map, temperature boxplot, summary CSV, RDS and GeoPackage. The dendrogram shows assemblage dissimilarity, the map shows the distribution of 15 groups, and the boxplot compares cell-level median temperatures among groups.",
+        "action": "In the folder containing START_HERE_EN.html, locate the dendrogram, global map, temperature boxplot, summary CSV, RDS and GeoPackage. The dendrogram shows assemblage dissimilarity, the map shows the distribution of 15 groups, and the boxplot compares cell-level median temperatures among groups.",
         "check": "cluster_summary_k15.csv contains summaries for 15 groups, and the sum of n_grids equals the number of retained cells. Groups with missing temperature may be absent from the boxplot.",
         "trouble": "If all temperatures are NA, return to stage 04. If plots were not generated, check the first Console error. Rerunning may overwrite output; keep a copy if needed.",
         "code": "s <- read.csv(\"cluster_summary_k15.csv\")\nprint(s)\nsum(s$n_grids)\nlist.files(pattern=\"^(fig_cluster|cluster_)\")",
@@ -397,9 +397,9 @@
       },
       {
         "heading": "Save the project",
-        "action": "Choose Project → Save As and save a working .qgz file in the tutorial root. If needed, create a map and legend in a layout. Keep the source GeoPackage as well.",
+        "action": "Choose Project → Save As and save a working .qgz file in the folder containing START_HERE_EN.html. If needed, create a map and legend in a layout. Keep the source GeoPackage as well.",
         "check": "Layers still appear after closing QGIS and reopening the .qgz file.",
-        "trouble": "A .qgz does not necessarily contain the referenced datasets. When moving to another computer, keep the related data in the same folder structure.",
+        "trouble": "A .qgz does not necessarily contain the original map data. When moving to another computer, keep the related data in the same folder structure.",
         "code": "",
         "ai_prompt": "I want to save my QGIS project as .qgz and manage it together with the source GeoPackage. Show how to save and reopen it.",
         "ai_action": "Save the project as a .qgz file. Keep the GeoPackage and close and reopen the project."
