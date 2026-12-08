@@ -1,8 +1,8 @@
 # Environmental data / 環境・地理データ
 
-These files belong in the `environment_data/` directory at the lesson root (next to START_HERE.html). They are independent of the optional occurrence practice data. The existing v0.23 archive does not contain these layers; if they are missing, use the instructions below.
+These files belong in the `environment_data/` folder inside the folder containing START_HERE.html. They are independent of the optional occurrence practice data. The existing v0.23 archive does not contain these layers; if they are missing, use the instructions below.
 
-教材ルート（START_HERE.htmlと同じ階層）の `environment_data/` に以下のデータを配置します。既存のv0.23配布ZIPには含まれないため、未配置の場合は以下の手順で準備してください。
+`START_HERE.html` が入っているフォルダの中の `environment_data/` に以下のデータを配置します。既存のv0.23配布ZIPには含まれないため、ファイルがない場合は以下の手順で準備してください。
 
 ## Prepared environmental archive / 準備済み環境データ
 
@@ -22,11 +22,11 @@ Download [lesson_environment_data.zip (47.5 MB)](https://github.com/tomonoriseki
 
 ## 04 — Bio-ORACLE
 
-- [Official Bio-ORACLE website / 公式GUI](https://www.bio-oracle.org/)
+- [Official Bio-ORACLE website / 公式サイトのダウンロード画面](https://www.bio-oracle.org/)
 - v3.0, Ocean Temperature, benthic depthMean, thetao_mean (Tmean), 2010s baseline, global, 0.05°.
 - If the prepared `BioORACLE_Tmean_lesson.zip` is supplied separately, extract it **into** `environment_data/` (not into a new nested folder). The ZIP contains the numeric GeoTIFF and its source/license notice. The resulting path must be `environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif`.
 - 別配布の `BioORACLE_Tmean_lesson.zip` がある場合は `environment_data/` に直接展開します。GeoTIFFと出典・利用条件のテキストが入っています。二重のフォルダ階層にしないでください。
-- 教材用GeoTIFFがある場合はそのままQGISに読み込みます。自分で取得する場合は公式GUIで上記の条件を選び、数値を保持するNetCDF等の形式を使用してください。
+- 教材用GeoTIFFがある場合はそのままQGISに読み込みます。自分で取得する場合は公式サイトのダウンロード画面で上記の条件を選び、数値を保持するNetCDF等の形式を使用してください。
 - See [citation, source, technical ERDDAP fallback and license / 引用・出典・ERDDAPによる再取得方法・利用条件](../docs/bio_oracle_reference.md).
 
 The prepared temperature ZIP does not include the Natural Earth Ocean polygon; obtain it separately as described in stage 03 if it is not bundled with the lesson.
