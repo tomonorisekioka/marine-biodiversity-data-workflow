@@ -105,7 +105,7 @@
         "heading": "新規取得か練習用データかを選ぶ",
         "action": "教材ルート/bigdata_demo_output/ ができていることを確認し、README.md と DATA_LICENSES.md を読む。練習用データを使う場合は01_acquire_merge.Rを実行しない。非商用の練習用データで、水温ラスターは未同梱。",
         "check": "新規取得を選んだ、または bigdata_demo_output/ にCSVかGeoPackageが存在する。",
-        "trouble": "両方FALSEなら教材ルートにデータZIPを展開し直す。フォルダの二重化に注意。新規取得には別コピーを使う。",
+        "trouble": "両方FALSEなら練習用ZIPを解凍し、中の bigdata_demo_output フォルダを START_HERE.html が入っているフォルダに入れ直す。フォルダの二重化に注意。新規取得には別コピーを使う。",
         "code": "file.exists(file.path(\"bigdata_demo_output\", c(\"OBIS_GBIF_Peracarida_2023_2025_raw_merged.csv\", \"OBIS_GBIF_Peracarida_2023_2025_marine.gpkg\")))",
         "ai_prompt": "教材の作業フォルダを確認し、bigdata_demo_outputに統合CSVまたは海域GeoPackageがあるか確認する方法を教えてください。あればどの工程から再開できるか、なければ新規取得の進め方を案内してください。",
         "ai_action": "教材と同じ公開ページから practice_data_v02.zip を入手し、START_HERE.html がある教材フォルダの中に展開する。上のボタンから、統合CSVなら工程03、海域GeoPackageなら工程04へ。GBIF登録は不要。新規取得するなら教材フォルダの別コピーで以下の手順を続ける。"
@@ -182,12 +182,12 @@
       },
       {
         "heading": "Oceanポリゴンを読み込む",
-        "action": "教材ルートの environment_data/ne_10m_ocean/ne_10m_ocean.shp をQGISにドラッグする。未配置の場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）を教材ルートに展開する。自分で取得する場合はNatural Earthの公式ページ（https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/）から1:10m Ocean v5.1.1を取得・展開する。.shpと関連ファイルは同じフォルダに保持する。",
+        "action": "教材ルートの environment_data/ne_10m_ocean/ne_10m_ocean.shp をQGISにドラッグする。未配置の場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）をダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。自分で取得する場合はNatural Earthの公式ページ（https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/）から1:10m Ocean v5.1.1を取得・展開する。.shpと関連ファイルは同じフォルダに保持する。",
         "check": "Oceanレイヤがポリゴンとして表示され、全球の海域を覆う。",
         "trouble": "LandやCoastlineのラインを選んでいないか確認。当時使用したOceanの縮尺は未確定なので、再取得時の縮尺を記録する。",
         "code": "",
         "ai_prompt": "教材に用意したNatural EarthのOceanポリゴンをQGISで海域抽出に使いたいです。読み込み方法を教えてください。",
-        "ai_action": "教材データのOceanポリゴン（1:10m）をQGISへドラッグする。未配置の場合はSTART_HERE.htmlの環境データZIPをダウンロードし、教材ルートに展開する。"
+        "ai_action": "教材データのOceanポリゴン（1:10m）をQGISへドラッグする。未配置の場合はSTART_HERE.htmlの環境データZIPをダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。"
       },
       {
         "heading": "場所による抽出を実行する",
@@ -266,7 +266,7 @@
       },
       {
         "heading": "底層水温ラスターを準備する",
-        "action": "教材ルートの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で範囲とバンドを確認する。未配置の場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）を教材ルートに展開する。自分で取得する場合はBio-ORACLE公式GUI（https://www.bio-oracle.org/）から取得する。取得条件と再現用のERDDAP設定は docs/bio_oracle_reference.md を参照。",
+        "action": "教材ルートの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で範囲とバンドを確認する。未配置の場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）をダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。自分で取得する場合はBio-ORACLE公式GUI（https://www.bio-oracle.org/）から取得する。取得条件と再現用のERDDAP設定は docs/bio_oracle_reference.md を参照。",
         "check": "表層ではなく底層水温であること、温度単位が°Cであることを確認する。",
         "trouble": "自由集会当時のラスター原本は未回収。教材用に再取得したデータを使用する。欠損値を0に変換しない。ERDDAPの.geotif画像ではなく解析用の実数値GeoTIFFを使用する。",
         "code": "",
