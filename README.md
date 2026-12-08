@@ -27,9 +27,9 @@ No GBIF account or retrieval code is needed for these shortcuts. New retrieval s
 
 ## Environmental data / 環境・地理データ
 
-Use the Natural Earth Ocean polygon (1:10m, v5.1.1) and Bio-ORACLE v3.0 mean bottom temperature (thetao_mean, depthMean, 2010s baseline, 0.05°) in `environment_data/`. The existing v0.23 archive does not contain these layers. See [setup and source instructions](environment_data/README.md) if the files are missing.
+Use the Natural Earth Ocean polygon (1:10m, v5.1.1) and Bio-ORACLE v3.0 mean bottom temperature (thetao_mean, depthMean, 2010s baseline, 0.05°) in `environment_data/`. The existing v0.23 archive does not contain these layers. If a separate `BioORACLE_Tmean_lesson.zip` is supplied, extract its contents directly into `environment_data/`. See [setup and source instructions](environment_data/README.md) for the Ocean polygon and independent retrieval.
 
-教材ルートの `environment_data/` に海域ポリゴンと底層平均水温を配置して利用します。既存のv0.23配布ZIPには含まれません。未配置の場合は[準備・取得方法](environment_data/README.md)を参照してください。GEBCOは使用しません。
+教材ルートの `environment_data/` に海域ポリゴンと底層平均水温を配置して利用します。既存のv0.23配布ZIPには含まれません。別配布の `BioORACLE_Tmean_lesson.zip` がある場合は `environment_data/` に直接展開します。海域ポリゴンと自分で取得する場合の手順は[準備・取得方法](environment_data/README.md)を参照してください。GEBCOは使用しません。
 
 ## System requirements / 必要な動作環境
 
