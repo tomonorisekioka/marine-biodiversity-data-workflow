@@ -6,9 +6,9 @@ These files belong in the `environment_data/` directory at the lesson root (next
 
 ## Prepared environmental archive / 準備済み環境データ
 
-When `lesson_environment_data.zip` is supplied, extract it into the lesson root (next to `START_HERE.html`). It contains both the Natural Earth Ocean shapefile and the Bio-ORACLE numeric GeoTIFF with their source notices, already arranged under `environment_data/`. No separate environmental download is needed.
+Download [lesson_environment_data.zip (47.5 MB)](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and extract it into the lesson root (next to `START_HERE.html`). It contains both the Natural Earth Ocean shapefile and the Bio-ORACLE numeric GeoTIFF with their source notices, already arranged under `environment_data/`. No separate environmental download is needed.
 
-`lesson_environment_data.zip` がある場合は教材ルートに展開します。`environment_data/` 以下に海域ポリゴンと底層平均水温が配置されます。環境データを個別に取得する必要はありません。
+[環境データZIP（47.5 MB）](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) をダウンロードして教材ルートに展開します。`environment_data/` 以下に海域ポリゴンと底層平均水温が配置されます。環境データを個別に取得する必要はありません。
 
 ## 03 — Natural Earth Ocean
 
