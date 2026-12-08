@@ -29,7 +29,19 @@ jobs:
                       if k=='gbif_download' and isinstance(d,dict): d={a:d.get(a) for a in ('key','doi','totalRecords','numberDatasets','status','created','downloadLink','license')}
                       if k=='datacite' and isinstance(d,dict): d={a:d.get('data',{}).get('attributes',{}).get(a) for a in ('doi','url','titles','publicationYear','publisher')}
                       if k not in ('gbif_download','gbif_citation','gbif_datasets','datacite') and isinstance(d,dict):
-                          d={a:d.get(a) for a in ('id','title','citation','citation_id','intellectualrights','url')}
+                          def scan(v):
+                              if isinstance(v, dict):
+                                  if v.get('title') and (v.get('id')==k or 'citation' in v or 'intellectualrights' in v): return v
+                                  for x in v.values():
+                                      found=scan(x)
+                                      if found: return found
+                              elif isinstance(v,list):
+                                  for x in v:
+                                      found=scan(x)
+                                      if found: return found
+                              return None
+                          v=scan(d)
+                          d={a:v.get(a) for a in ('id','title','citation','citation_id','intellectualrights','url')} if v else {'top_level_keys':list(d.keys())}
                       return k,{'url':u,'status':r.status,'data':d}
               except Exception as e: return k,{'url':u,'error':str(e)}
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex: out=dict(ex.map(get,urls.items()))
