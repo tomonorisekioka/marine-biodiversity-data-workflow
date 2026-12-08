@@ -73,6 +73,6 @@ The RAM and storage figures are practical estimates for this lesson, not verifie
 
 ## License / ライセンス
 
-See [LICENSES.md](LICENSES.md) for the author-approved licensing policy. Public deposit and catalogue submission are pending.
+See [LICENSES.md](LICENSES.md) for the author-approved licensing policy. The lesson and both data archives are deposited on Zenodo: [version 0.30](https://doi.org/10.5281/zenodo.24986741) (2026-12-08); [all versions / latest release](https://doi.org/10.5281/zenodo.24904218). / 教材・練習用データ・環境データをZenodoに公開済みです。
 
 公開時の著者情報および配布データの残存確認事項は[公開チェックリスト](docs/release_checklist.md)を参照してください。
