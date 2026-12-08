@@ -182,12 +182,12 @@
       },
       {
         "heading": "Oceanポリゴンを読み込む",
-        "action": "教材ルートの environment_data/ne_10m_ocean/ne_10m_ocean.shp をQGISにドラッグする。ファイルがなければNatural Earthの公式ページ（https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/）から1:10m Ocean v5.1.1を取得・展開する。.shpと関連ファイルは同じフォルダに保持する。",
+        "action": "教材ルートの environment_data/ne_10m_ocean/ne_10m_ocean.shp をQGISにドラッグする。未配置の場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）を教材ルートに展開する。自分で取得する場合はNatural Earthの公式ページ（https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/）から1:10m Ocean v5.1.1を取得・展開する。.shpと関連ファイルは同じフォルダに保持する。",
         "check": "Oceanレイヤがポリゴンとして表示され、全球の海域を覆う。",
         "trouble": "LandやCoastlineのラインを選んでいないか確認。当時使用したOceanの縮尺は未確定なので、再取得時の縮尺を記録する。",
         "code": "",
         "ai_prompt": "教材に用意したNatural EarthのOceanポリゴンをQGISで海域抽出に使いたいです。読み込み方法を教えてください。",
-        "ai_action": "教材データのOceanポリゴン（1:10m）をQGISへドラッグする。未配置の場合は公式サイトから取得する。"
+        "ai_action": "教材データのOceanポリゴン（1:10m）をQGISへドラッグする。未配置の場合はSTART_HERE.htmlの環境データZIPをダウンロードし、教材ルートに展開する。"
       },
       {
         "heading": "場所による抽出を実行する",
@@ -266,12 +266,12 @@
       },
       {
         "heading": "底層水温ラスターを準備する",
-        "action": "教材ルートの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で範囲とバンドを確認する。未配置の場合はBio-ORACLE公式GUI（https://www.bio-oracle.org/）から取得する。取得条件と再現用のERDDAP設定は docs/bio_oracle_reference.md を参照。",
+        "action": "教材ルートの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で範囲とバンドを確認する。未配置の場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）を教材ルートに展開する。自分で取得する場合はBio-ORACLE公式GUI（https://www.bio-oracle.org/）から取得する。取得条件と再現用のERDDAP設定は docs/bio_oracle_reference.md を参照。",
         "check": "表層ではなく底層水温であること、温度単位が°Cであることを確認する。",
         "trouble": "自由集会当時のラスター原本は未回収。教材用に再取得したデータを使用する。欠損値を0に変換しない。ERDDAPの.geotif画像ではなく解析用の実数値GeoTIFFを使用する。",
         "code": "",
         "ai_prompt": "教材に用意したBio-ORACLEの底層平均水温GeoTIFFをQGISで使いたいです。読み込みと単位・解像度・座標系の確認方法を教えてください。",
-        "ai_action": "教材データのGeoTIFFをQGISで開き、変数・単位・CRSを確認する。"
+        "ai_action": "教材データのGeoTIFFをQGISで開き、変数・単位・CRSを確認する。 未配置の場合はSTART_HERE.htmlの環境データZIPを使用する。"
       },
       {
         "heading": "点に温度を付加する",
