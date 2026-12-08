@@ -16,8 +16,12 @@ These files belong in the `environment_data/` directory at the lesson root (next
 
 - [Official Bio-ORACLE website / 公式GUI](https://www.bio-oracle.org/)
 - v3.0, Ocean Temperature, benthic depthMean, thetao_mean (Tmean), 2010s baseline, global, 0.05°.
-- Place the prepared numeric GeoTIFF as `environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif`.
+- If the prepared `BioORACLE_Tmean_lesson.zip` is supplied separately, extract it **into** `environment_data/` (not into a new nested folder). The ZIP contains the numeric GeoTIFF and its source/license notice. The resulting path must be `environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif`.
+- 別配布の `BioORACLE_Tmean_lesson.zip` がある場合は `environment_data/` に直接展開します。GeoTIFFと出典・利用条件のテキストが入っています。二重のフォルダ階層にしないでください。
 - 教材用GeoTIFFがある場合はそのままQGISに読み込みます。自分で取得する場合は公式GUIで上記の条件を選び、数値を保持するNetCDF等の形式を使用してください。
 - See [citation, source, technical ERDDAP fallback and license / 引用・出典・ERDDAPによる再取得方法・利用条件](../docs/bio_oracle_reference.md).
+
+The prepared temperature ZIP does not include the Natural Earth Ocean polygon; obtain it separately as described in stage 03 if it is not bundled with the lesson.
+水温ZIPには海域ポリゴンは含まれません。教材に同梱されていなければ工程03の手順で取得してください。
 
 GEBCO is not used in this lesson. / この教材ではGEBCOは使用しません。
