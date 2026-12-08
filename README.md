@@ -10,7 +10,7 @@ Learn to ask your preferred generative AI for code and instructions, run them yo
 
 **[今日からできるビッグデータ利用：AI, R, QGIS で生物地理学](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/)** — choose any of six experiences. / 興味のある実習から始められます。
 
-The [bilingual Archify lesson](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/archify.html) remains available as a roadmap and detailed reference. / 日英対応のArchify版は詳しい操作・ロードマップとして引き続き利用できます。 The new workshop is currently in Japanese. The optional practice-data archive is not yet available in GitHub Releases; use your own data or retrieve records as described in the lesson. / 練習用データZIPのGitHub Releasesでの公開は未完了です。
+The [bilingual Archify lesson](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/archify.html) remains available as a roadmap and detailed reference. / 日英対応のArchify版は詳しい操作・ロードマップとして引き続き利用できます。 The new workshop is available in [Japanese](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/) and [English](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/en.html). / 新しい実習教材も日英対応です。 The optional practice-data archive is not yet available in GitHub Releases; use your own data or retrieve records as described in the lesson. / 練習用データZIPのGitHub Releasesでの公開は未完了です。
 
 ## Download and start / 入手・開始方法
 
