@@ -23,7 +23,7 @@ Download `practice_data_v02.zip` from the same release. Extract it **inside** th
 
 No GBIF account or retrieval code is needed for these shortcuts. New retrieval should be performed in a fresh tutorial folder without practice data. The data are for noncommercial practice under mixed original source licenses; see `bigdata_demo_output/DATA_LICENSES.md` after extraction. For stage 03 and stage 04, use the environmental layers described below. Historical counts are not expected exact results for new queries.
 
-同じ公開ページから `practice_data_v02.zip` を入手し、教材の展開先に展開します。`bigdata_demo_output/` が `START_HERE.html` と `scripts/` と同じ階層にあることを確認してください。統合CSVから工程03、海域GeoPackageから工程04へ進めます。GBIF登録・取得コードの実行は不要です。非商用練習用の混合ライセンスデータです。海域ポリゴンと水温ラスターは下記の環境データを使用します。新規取得は教材フォルダの別コピーで行います。
+同じ公開ページから `practice_data_v02.zip` を入手し、ZIPを解凍し、中の `bigdata_demo_output` フォルダを `START_HERE.html` が入っているフォルダに入れます。`bigdata_demo_output/` が `START_HERE.html` と `scripts/` の入っているフォルダの中にあることを確認してください。統合CSVから工程03、海域GeoPackageから工程04へ進めます。GBIF登録・取得コードの実行は不要です。非商用練習用の混合ライセンスデータです。海域ポリゴンと水温ラスターは下記の環境データを使用します。新規取得は教材フォルダの別コピーで行います。
 
 ## Environmental data / 環境・地理データ
 
@@ -31,7 +31,7 @@ Download [lesson_environment_data.zip (47.5 MB)](https://github.com/tomonoriseki
 
 Use the Natural Earth Ocean polygon (1:10m, v5.1.1) and Bio-ORACLE v3.0 mean bottom temperature (thetao_mean, depthMean, 2010s baseline, 0.05°) in `environment_data/`. The existing v0.23 archive does not contain these layers. See [setup and source instructions](environment_data/README.md) for the Ocean polygon and independent retrieval.
 
-教材ルートの `environment_data/` に海域ポリゴンと底層平均水温を配置して利用します。既存のv0.23配布ZIPには含まれません。海域ポリゴンと自分で取得する場合の手順は[準備・取得方法](environment_data/README.md)を参照してください。GEBCOは使用しません。
+`START_HERE.html` が入っているフォルダの中の `environment_data/` に海域ポリゴンと底層平均水温を配置して利用します。既存のv0.23配布ZIPには含まれません。海域ポリゴンと自分で取得する場合の手順は[準備・取得方法](environment_data/README.md)を参照してください。GEBCOは使用しません。
 
 ## System requirements / 必要な動作環境
 
@@ -60,7 +60,7 @@ The RAM and storage figures are practical estimates for this lesson, not verifie
 
 ## Files and citations / ファイルと引用
 
-- `scripts/`: reference R code. Acquisition targets rgbif 3.8.5; both download flags default to FALSE (local files only). Set `GBIF_LOCAL_INPUT` if using a GBIF ZIP instead of the saved CSV. if using a different release, ask AI to adapt the code to the installed API.
+- `scripts/`: reference R code. Acquisition targets rgbif 3.8.5; both download settings are initially FALSE (use only files already saved on your computer). Set `GBIF_LOCAL_INPUT` if using a GBIF ZIP instead of the saved CSV. if using a different release, ask AI to adapt the code to the installed API.
 - [Historical OBIS references](docs/obis_references.md), [GBIF citation](docs/gbif_citation.txt), [Bio-ORACLE reference](docs/bio_oracle_reference.md): cite your own retrieval for new data.
 - [Reproducibility and provenance](docs/reproducibility.md), [data inventory](docs/data_inventory.md): historical snapshot and known limitations.
 - `workflow/`: generated interactive pages and their sources; [third-party notices](workflow/notices/THIRD_PARTY_NOTICES.md).
