@@ -1,0 +1,38 @@
+name: Prepare Zenodo version archive
+on:
+  push:
+    branches: [zenodo-v030-package-20261209]
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dfb270da58136dfcb10237a3a440ee323e9a2b0f
+      - run: |
+          git archive --format=zip --output=lesson_snapshot.zip HEAD
+          python - <<'PY'
+          import urllib.request,json
+          out={}
+          for name,url in [('zenodo','https://zenodo.org/api/records/24904219'),('datacite','https://api.datacite.org/dois/10.5281/zenodo.24904219')]:
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Marine biodiversity lesson archive audit'}),timeout=15) as r:
+                      d=json.load(r)
+                  if name=='zenodo':
+                      out[name]={k:d.get(k) for k in ['id','doi','conceptdoi','metadata','files','links']}
+                  else:
+                      a=d['data']['attributes']
+                      out[name]={k:a.get(k) for k in ['doi','titles','creators','version','relatedIdentifiers','url','rightsList']}
+              except Exception as e: out[name]={'error':str(e)}
+          with open('zenodo_existing_record.json','w') as f: json.dump(out,f,ensure_ascii=False,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zenodo_snapshot
+          path: |
+            lesson_snapshot.zip
+            zenodo_existing_record.json
+          retention-days: 7
