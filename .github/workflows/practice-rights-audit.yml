@@ -1,0 +1,43 @@
+name: Check public source metadata
+on:
+  push:
+    branches: [practice-rights-audit-20261208]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import urllib.request, concurrent.futures, json, csv
+          key='0045170-260806074905277'
+          urls={'gbif_download':f'https://api.gbif.org/v1/occurrence/download/{key}', 'gbif_citation':f'https://api.gbif.org/v1/occurrence/download/{key}/citation','gbif_datasets':f'https://api.gbif.org/v1/occurrence/download/{key}/datasets/export','datacite':'https://api.datacite.org/dois/10.15468/dl.8w3t5h'}
+          for row in csv.DictReader(open('audit/obis_missing_citations.csv')):
+              k=row['dataset_id']
+              urls[k]=f'https://api.obis.org/v3/dataset/{k}'
+          def get(item):
+              k,u=item
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Marine biodiversity workshop citation audit'}),timeout=20) as r:
+                      t=r.read().decode()
+                      try: d=json.loads(t)
+                      except: d=t
+                      # Do not publish account details from the download response.
+                      if k=='gbif_download' and isinstance(d,dict): d={a:d.get(a) for a in ('key','doi','totalRecords','numberDatasets','status','created','downloadLink','license')}
+                      if k=='datacite' and isinstance(d,dict): d={a:d.get('data',{}).get('attributes',{}).get(a) for a in ('doi','url','titles','publicationYear','publisher')}
+                      if k not in ('gbif_download','gbif_citation','gbif_datasets','datacite') and isinstance(d,dict):
+                          d={a:d.get(a) for a in ('id','title','citation','citation_id','intellectualrights','url')}
+                      return k,{'url':u,'status':r.status,'data':d}
+              except Exception as e: return k,{'url':u,'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex: out=dict(ex.map(get,urls.items()))
+          with open('source_metadata.json','w') as f: json.dump(out,f,ensure_ascii=False,indent=2)
+          print({k:v.get('status',v.get('error')) for k,v in out.items()})
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source_metadata
+          path: source_metadata.json
+          retention-days: 7
