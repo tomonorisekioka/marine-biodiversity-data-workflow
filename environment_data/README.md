@@ -4,6 +4,12 @@ These files belong in the `environment_data/` directory at the lesson root (next
 
 教材ルート（START_HERE.htmlと同じ階層）の `environment_data/` に以下のデータを配置します。既存のv0.23配布ZIPには含まれないため、未配置の場合は以下の手順で準備してください。
 
+## Prepared environmental archive / 準備済み環境データ
+
+When `lesson_environment_data.zip` is supplied, extract it into the lesson root (next to `START_HERE.html`). It contains both the Natural Earth Ocean shapefile and the Bio-ORACLE numeric GeoTIFF with their source notices, already arranged under `environment_data/`. No separate environmental download is needed.
+
+`lesson_environment_data.zip` がある場合は教材ルートに展開します。`environment_data/` 以下に海域ポリゴンと底層平均水温が配置されます。環境データを個別に取得する必要はありません。
+
 ## 03 — Natural Earth Ocean
 
 - [Official Ocean download / 公式取得先](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/)
@@ -11,6 +17,8 @@ These files belong in the `environment_data/` directory at the lesson root (next
 - Extract the shapefile and companion files into `environment_data/ne_10m_ocean/`; open `ne_10m_ocean.shp` in QGIS.
 - ZIPを展開し、.shp・.shx・.dbf・.prj等を同じフォルダに置きます。
 - Public domain / パブリックドメイン: https://www.naturalearthdata.com/about/terms-of-use/
+- The supplied original shapefile has a ring self-intersection near 178.855°E, 71.213°N (GEOS validity check). If QGIS rejects the geometry during spatial extraction, run **Fix geometries** on the Ocean layer, save the result separately, and use the repaired layer. Keep the original unchanged.
+- 原本にはGEOSによる妥当性検査でリングの自己交差が検出されました。QGISの空間抽出でエラーになる場合は、海域レイヤに「ジオメトリを修復（Fix geometries）」を適用し、別ファイルとして保存して使用してください。原本は保持します。
 
 ## 04 — Bio-ORACLE
 
