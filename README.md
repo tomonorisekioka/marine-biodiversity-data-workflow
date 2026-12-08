@@ -10,7 +10,7 @@ Learn to ask your preferred generative AI for code and instructions, run them yo
 
 **[今日からできるビッグデータ利用：AI, R, QGIS で生物地理学](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/)** — choose any of six experiences. / 興味のある実習から始められます。
 
-The [bilingual Archify lesson](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/archify.html) remains available as a roadmap and detailed reference. / 日英対応のArchify版は詳しい操作・ロードマップとして引き続き利用できます。 The new workshop is available in [Japanese](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/) and [English](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/en.html). / 新しい実習教材も日英対応です。 The optional practice-data archive is not yet available in GitHub Releases; use your own data or retrieve records as described in the lesson. / 練習用データZIPのGitHub Releasesでの公開は未完了です。
+The [bilingual Archify lesson](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/archify.html) remains available as a roadmap and detailed reference. / 日英対応のArchify版は詳しい操作・ロードマップとして引き続き利用できます。 The new workshop is available in [Japanese](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/) and [English](https://tomonorisekioka.github.io/marine-biodiversity-data-workflow/en.html). / 新しい実習教材も日英対応です。 The optional [practice data ZIP (35.3 MB)](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/practice-data-v0.3/practice_data_v03.zip) is now available. / [練習用データZIP（35.3 MB）](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/practice-data-v0.3/practice_data_v03.zip)を公開しました。
 
 ## Download and start / 入手・開始方法
 
@@ -22,14 +22,14 @@ The language button switches between Japanese and English. The help button reope
 
 ## Practice data (optional) / 練習用データ（任意）
 
-Download `practice_data_v02.zip` from the same release. Extract it **inside** the extracted lesson folder, so that `bigdata_demo_output/` is next to `START_HERE.html` and `scripts/`. Choose the corresponding shortcut in the lesson:
+Download [practice_data_v03.zip (35.3 MB)](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/practice-data-v0.3/practice_data_v03.zip). Extract it **inside** the extracted lesson folder, so that `bigdata_demo_output/` is next to `START_HERE.html` and `scripts/`. Choose the corresponding shortcut in the lesson:
 
-- Stage 03: `OBIS_GBIF_Peracarida_2023_2025_raw_merged.csv` (467,764 records).
-- Stage 04: `OBIS_GBIF_Peracarida_2023_2025_marine.gpkg` (150,021 records).
+- Online experiences 02–03 / Archify stage 03: `OBIS_GBIF_Peracarida_2023_2025_raw_merged.csv` (467,764 records).
+- Archify stage 04 (apply remaining species/year checks and deduplication before temperature sampling): `OBIS_GBIF_Peracarida_2023_2025_marine.gpkg` (150,021 records).
 
 No GBIF account or retrieval code is needed for these shortcuts. New retrieval should be performed in a fresh tutorial folder without practice data. The data are for noncommercial practice under mixed original source licenses; see `bigdata_demo_output/DATA_LICENSES.md` after extraction. For stage 03 and stage 04, use the environmental layers described below. Historical counts are not expected exact results for new queries.
 
-同じ公開ページから `practice_data_v02.zip` を入手し、ZIPを解凍し、中の `bigdata_demo_output` フォルダを `START_HERE.html` が入っているフォルダに入れます。`bigdata_demo_output/` が `START_HERE.html` と `scripts/` の入っているフォルダの中にあることを確認してください。統合CSVから工程03、海域GeoPackageから工程04へ進めます。GBIF登録・取得コードの実行は不要です。非商用練習用の混合ライセンスデータです。海域ポリゴンと水温ラスターは下記の環境データを使用します。新規取得は教材フォルダの別コピーで行います。
+[practice_data_v03.zip（35.3 MB）](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/practice-data-v0.3/practice_data_v03.zip) を入手し、ZIPを解凍し、中の `bigdata_demo_output` フォルダを `START_HERE.html` が入っているフォルダに入れます。`bigdata_demo_output/` が `START_HERE.html` と `scripts/` の入っているフォルダの中にあることを確認してください。新GUIの実習02・03では統合CSVを使います。旧Archify版では統合CSVから工程03、海域GeoPackageから工程04へ進めます（種・年の確認と重複除去は別途必要です）。GBIF登録・取得コードの実行は不要です。非商用練習用の混合ライセンスデータです。海域ポリゴンと水温ラスターは下記の環境データを使用します。新規取得は教材フォルダの別コピーで行います。
 
 ## Environmental data / 環境・地理データ
 
