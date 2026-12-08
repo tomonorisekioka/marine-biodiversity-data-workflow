@@ -27,7 +27,7 @@ No GBIF account or retrieval code is needed for these shortcuts. New retrieval s
 
 ## Environmental data / 環境・地理データ
 
-Download [lesson_environment_data.zip (47.5 MB)](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and extract it into the lesson root. It contains both required environmental layers and source notices under `environment_data/`. / [環境データZIP（47.5 MB）](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) をダウンロードし、教材ルートに展開してください。必要な環境データ2種類と出典情報が `environment_data/` に配置されます。
+Download [lesson_environment_data.zip (47.5 MB)](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and unzip it. Move the extracted environment_data folder into the folder containing START_HERE_EN.html. It contains both required environmental layers and source notices under `environment_data/`. / [環境データZIP（47.5 MB）](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) をダウンロードして解凍し、中の `environment_data` フォルダを `START_HERE.html` が入っているフォルダに入れてください。同名のフォルダがあれば中身をまとめます。必要な環境データ2種類と出典情報が `environment_data/` に配置されます。
 
 Use the Natural Earth Ocean polygon (1:10m, v5.1.1) and Bio-ORACLE v3.0 mean bottom temperature (thetao_mean, depthMean, 2010s baseline, 0.05°) in `environment_data/`. The existing v0.23 archive does not contain these layers. See [setup and source instructions](environment_data/README.md) for the Ocean polygon and independent retrieval.
 
