@@ -151,11 +151,11 @@
   {
     "id": "spatial",
     "title": "03｜QGISで空間確認・海域抽出",
-    "inputs": "統合CSV、Natural Earth Oceanポリゴン。",
+    "inputs": "統合CSV、Natural Earth Oceanポリゴン（教材データ：environment_data/ne_10m_ocean/ne_10m_ocean.shp）。",
     "steps": [
       "AIにQGISで統合CSVを点レイヤにする操作を聞き、実際に読み込む。",
       "AIに全球分布・属性・異常座標の確認方法を聞き、目視する。",
-      "AIにOceanポリゴンの入手と場所による抽出の設定を聞き、QGISで実行する。",
+      "教材データのOceanポリゴンを読み込み、AIに場所による抽出の設定を聞いてQGISで実行する。",
       "海域GeoPackageを保存し、AIに確認方法を聞いて点数と列を確認する。"
     ],
     "snippets": [],
@@ -182,12 +182,12 @@
       },
       {
         "heading": "Oceanポリゴンを読み込む",
-        "action": "Natural Earth（https://www.naturalearthdata.com/）のPhysical vectorsからOceanのポリゴンを入手する。ZIPを展開し、.shpと関連ファイルを同じフォルダに保持する。.shpをQGISにドラッグする。縮尺（例：1:10m）を記録する。",
+        "action": "教材ルートの environment_data/ne_10m_ocean/ne_10m_ocean.shp をQGISにドラッグする。ファイルがなければNatural Earthの公式ページ（https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/）から1:10m Ocean v5.1.1を取得・展開する。.shpと関連ファイルは同じフォルダに保持する。",
         "check": "Oceanレイヤがポリゴンとして表示され、全球の海域を覆う。",
         "trouble": "LandやCoastlineのラインを選んでいないか確認。当時使用したOceanの縮尺は未確定なので、再取得時の縮尺を記録する。",
         "code": "",
-        "ai_prompt": "Natural EarthのOceanポリゴンをQGISで海域抽出に使いたいです。公式ダウンロード先、縮尺の選び方、ZIP展開と読み込み方法を教えてください。",
-        "ai_action": "Natural EarthのOceanポリゴンを取得・展開し、.shpをQGISへドラッグする。縮尺を記録する。"
+        "ai_prompt": "教材に用意したNatural EarthのOceanポリゴンをQGISで海域抽出に使いたいです。読み込み方法を教えてください。",
+        "ai_action": "教材データのOceanポリゴン（1:10m）をQGISへドラッグする。未配置の場合は公式サイトから取得する。"
       },
       {
         "heading": "場所による抽出を実行する",
@@ -212,11 +212,11 @@
   {
     "id": "qc",
     "title": "04｜Rで品質管理、QGISで水温付加",
-    "inputs": "海域GeoPackage、Bio-ORACLE底層水温ラスタ。",
+    "inputs": "海域GeoPackage、教材データのBio-ORACLE底層平均水温GeoTIFF。",
     "steps": [
       "AIに海域データのQCコードを依頼し、RStudioで実行して欠損・年・種名・反復記録を確認する。",
       "AIにQC済みCSVのQGISへの読み込み方法を聞き、点レイヤを追加する。",
-      "AIにBio-ORACLE v3.0底層水温の取得・ラスタ値サンプリング方法を聞き、QGISで操作する。",
+      "教材データのBio-ORACLE v3.0底層平均水温をQGISに読み込み、AIにラスタ値サンプリング方法を聞いて操作する。",
       "AIに水温列と解析入力の確認コードを依頼し、QGIS_checked_temp.gpkgを保存してRで確認する。"
     ],
     "snippets": [
@@ -266,12 +266,12 @@
       },
       {
         "heading": "底層水温ラスターを準備する",
-        "action": "Bio-ORACLE（https://www.bio-oracle.org/）から現在気候の底層水温の平均に対応するレイヤを選ぶ。参照版はv3.0。ダウンロードしたラスターをQGISに追加し、プロパティ→情報で変数名・単位・CRS・範囲・バンドを確認する。",
+        "action": "教材ルートの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で範囲とバンドを確認する。未配置なら出典資料 docs/bio_oracle_reference.md の取得方法を参照する。",
         "check": "表層ではなく底層水温であること、温度単位が°Cであることを確認する。",
-        "trouble": "歴史的ラスター原本・正確な変数IDは未回収。再取得したレイヤの識別子と取得日を記録する。NetCDFで複数変数が表示される場合は目的変数を選ぶ。",
+        "trouble": "自由集会当時のラスター原本は未回収。教材用に再取得したデータを使用する。欠損値を0に変換しない。ERDDAPの.geotif画像ではなく解析用の実数値GeoTIFFを使用する。",
         "code": "",
-        "ai_prompt": "Bio-ORACLE v3.0の現在気候の平均底層水温レイヤをQGISで使いたいです。公式サイトでの選択・取得、変数、単位、解像度、CRSの確認方法を教えてください。不明なファイル名は推測しないでください。",
-        "ai_action": "Bio-ORACLEの底層平均水温を取得し、QGISで開く。変数・単位・CRS・取得日を記録する。"
+        "ai_prompt": "教材に用意したBio-ORACLEの底層平均水温GeoTIFFをQGISで使いたいです。読み込みと単位・解像度・座標系の確認方法を教えてください。",
+        "ai_action": "教材データのGeoTIFFをQGISで開き、変数・単位・CRSを確認する。"
       },
       {
         "heading": "点に温度を付加する",
