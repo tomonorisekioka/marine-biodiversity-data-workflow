@@ -182,12 +182,12 @@
       },
       {
         "heading": "Load an Ocean polygon",
-        "action": "Drag environment_data/ne_10m_ocean/ne_10m_ocean.shp from the lesson root into QGIS. If absent, download the prepared environmental ZIP (https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and extract it into the lesson root. To retrieve the layer yourself, obtain Ocean v5.1.1 (1:10m) from https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/ and extract it. Keep the .shp and its associated files together.",
+        "action": "Drag environment_data/ne_10m_ocean/ne_10m_ocean.shp from the lesson root into QGIS. If absent, download the prepared environmental ZIP (https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and unzip it. Move the extracted environment_data folder into the folder containing START_HERE_EN.html. To retrieve the layer yourself, obtain Ocean v5.1.1 (1:10m) from https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/ and extract it. Keep the .shp and its associated files together.",
         "check": "The Ocean layer appears as polygons covering the world's oceans.",
         "trouble": "Check that you have not selected Land or the Coastline line layer. The exact scale used at the workshop is not confirmed, so record the scale of your new download.",
         "code": "",
         "ai_prompt": "I want to use the Natural Earth Ocean polygon prepared for this lesson for marine filtering in QGIS. Show me how to load the layer.",
-        "ai_action": "Drag the lesson Ocean polygon (1:10m) into QGIS. If absent, download the environmental ZIP from START_HERE_EN.html and extract it into the lesson root."
+        "ai_action": "Drag the lesson Ocean polygon (1:10m) into QGIS. If absent, download the environmental ZIP from START_HERE_EN.html and unzip it. Move the extracted environment_data folder into the folder containing START_HERE_EN.html."
       },
       {
         "heading": "Extract by location",
@@ -266,7 +266,7 @@
       },
       {
         "heading": "Prepare a bottom-temperature raster",
-        "action": "Add environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif from the lesson root to QGIS. Bio-ORACLE v3.0, thetao_mean, depthMean, 2010s baseline, 0.05°, EPSG:4326. Check the extent and bands in Properties → Information. If absent, download the prepared environmental ZIP (https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and extract it into the lesson root. To retrieve the layer yourself, use the official graphical download interface at https://www.bio-oracle.org/. For settings and the technical ERDDAP fallback, see docs/bio_oracle_reference.md.",
+        "action": "Add environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif from the lesson root to QGIS. Bio-ORACLE v3.0, thetao_mean, depthMean, 2010s baseline, 0.05°, EPSG:4326. Check the extent and bands in Properties → Information. If absent, download the prepared environmental ZIP (https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) and unzip it. Move the extracted environment_data folder into the folder containing START_HERE_EN.html. To retrieve the layer yourself, use the official graphical download interface at https://www.bio-oracle.org/. For settings and the technical ERDDAP fallback, see docs/bio_oracle_reference.md.",
         "check": "Confirm that this is bottom rather than surface temperature and that the units are degrees Celsius.",
         "trouble": "The original workshop raster has not been recovered. Use the newly retrieved lesson data. Do not replace missing values with zero; use the numeric GeoTIFF, not ERDDAP's .geotif image export.",
         "code": "",
