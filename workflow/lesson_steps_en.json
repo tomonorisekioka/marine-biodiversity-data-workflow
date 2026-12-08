@@ -266,7 +266,7 @@
       },
       {
         "heading": "Prepare a bottom-temperature raster",
-        "action": "Add environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif from the lesson root to QGIS. Bio-ORACLE v3.0, thetao_mean, depthMean, 2010s baseline, 0.05°, EPSG:4326. Check the extent and bands in Properties → Information. If absent, see docs/bio_oracle_reference.md for retrieval instructions.",
+        "action": "Add environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif from the lesson root to QGIS. Bio-ORACLE v3.0, thetao_mean, depthMean, 2010s baseline, 0.05°, EPSG:4326. Check the extent and bands in Properties → Information. If absent, use the official graphical download interface at https://www.bio-oracle.org/. For settings and the technical ERDDAP fallback, see docs/bio_oracle_reference.md.",
         "check": "Confirm that this is bottom rather than surface temperature and that the units are degrees Celsius.",
         "trouble": "The original workshop raster has not been recovered. Use the newly retrieved lesson data. Do not replace missing values with zero; use the numeric GeoTIFF, not ERDDAP's .geotif image export.",
         "code": "",
