@@ -33,7 +33,7 @@
       },
       {
         "heading": "R・RStudio・QGISを準備する",
-        "action": "R（https://cran.r-project.org/）をインストールする。RStudio Desktop（任意、https://posit.co/download/rstudio-desktop/）を入れる場合はRの後に導入する。QGISは https://qgis.org/ から入手する。RStudioを起動し、Console（コードを入力・実行する欄）にコマンドを入力してEnterを押す。",
+        "action": "R（https://cran.r-project.org/）をインストールする。RStudio Desktop（任意、https://posit.co/download/rstudio-desktop/）を入れる場合はRの後に導入する。QGISは https://qgis.org/ から入手する。RStudioを起動し、Console（コードを入力・実行する欄）にコードを入力してEnterを押す。",
         "check": "Console に 2 が表示される。QGISを起動すると空の地図画面が開く。",
         "trouble": "RStudioはR本体ではない。Rが見つからない場合はR本体の導入を確認する。",
         "code": "1 + 1\nR.version.string",
@@ -41,7 +41,7 @@
         "ai_action": "AIの案内に沿って R → RStudio、QGIS を導入し、それぞれ起動する。RStudioのConsoleで 1+1 を実行する。"
       },
       {
-        "heading": "Rの作業場所を指定する",
+        "heading": "Rで使うファイルの場所を指定する",
         "action": "RStudioの Session → Set Working Directory → Choose Directory で、README.mdのあるフォルダを選ぶ。Rのみの場合はsetwd()で同じフォルダを指定する。",
         "check": "getwd() がSTART_HERE.html が入っているフォルダを示し、file.exists() が TRUE を返す。",
         "trouble": "Windowsでファイルやフォルダの場所を手入力する場合は / を使用する。ZIPファイルを解凍してから、その中身を使う。",
@@ -129,7 +129,7 @@
         "ai_action": "AIに3分類群・2023–2025年の取得コードを依頼する。条件と保存先を確認し、既存R Scriptに追記する。まだ大量取得は実行しない。"
       },
       {
-        "heading": "実行して出力を確認する",
+        "heading": "コードを実行して結果を確認する",
         "action": "Consoleで source() を実行する。大量取得には待ち時間があり、GBIFはダウンロード準備の完了を待つ。結果の保存先フォルダを確認し、統合CSVは最初の数行だけをRで読む。",
         "check": "保存済み取得済みのデータでは OBIS 40,658件、GBIF 427,106件、統合467,764件。再取得時は件数が変動しうる。",
         "trouble": "最初のエラーを確認する。GBIFのZIPを使う場合はGBIF_LOCAL_INPUTに実際のファイルの保存場所と名前を指定する。必要なファイルがない場合は統合を止め、データベースや分類群を勝手に省略しない。",
@@ -165,7 +165,7 @@
       {
         "heading": "統合CSVを点レイヤとして追加する",
         "action": "QGISで Layer → Add Layer → Add Delimited Text Layer（レイヤ→レイヤを追加→区切りテキストレイヤを追加）。統合CSVを選択し、形式CSV、先頭行をフィールド名、ジオメトリ定義をポイント座標にする。XはdecimalLongitude、YはdecimalLatitude、ジオメトリCRSはEPSG:4326（WGS 84）。追加を押す。",
-        "check": "地図上に点が表示され、レイヤを右クリック→属性テーブル（各点や区画の情報を並べた表）で列と件数を確認できる。",
+        "check": "地図上に点が表示され、レイヤを右クリック→属性テーブル（データの表）で列と件数を確認できる。",
         "trouble": "点が表示されない場合はレイヤへズーム、区切り文字、X/Yの順序、数値として読み込まれているか、座標系（CRS）を確認する。",
         "code": "",
         "ai_prompt": "QGIS初心者です。統合CSV bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_raw_merged.csvを、X=decimalLongitude、Y=decimalLatitude、EPSG:4326の点レイヤとして追加したいです。メニュー名と確認方法を順番に教えてください。必要ならQGISの版を私に確認してください。",
@@ -193,19 +193,19 @@
         "heading": "場所による抽出を実行する",
         "action": "処理→ツールボックスを開き、Extract by location（場所による抽出）を検索。入力レイヤに出現点、比較レイヤにOcean、空間条件に intersect（交差）を指定。出力をファイルに保存し、bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine.gpkg を指定する。実行する。",
         "check": "抽出結果は点レイヤ。保存済みデータでは150,021点。再取得や縮尺変更で異なりうる。",
-        "trouble": "結果が0件なら入力・比較の指定順、座標系（CRS）、Oceanの図形の形が正しいか確認する。元の統合CSVを上書きしない。",
+        "trouble": "結果が0件なら入力・比較の指定順、座標系（CRS）、Oceanの図形に問題がないか確認する。元の統合CSVを上書きしない。",
         "code": "",
         "ai_prompt": "QGISで出現点をOceanポリゴンと交差するものだけに抽出し、bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine.gpkgに保存したいです。処理ツールの設定項目と結果の確認方法を教えてください。",
         "ai_action": "処理ツールボックスの「場所による抽出」で、出現点とOceanの交差を指定し、結果をGeoPackageとして保存する。"
       },
       {
         "heading": "保存結果を点検する",
-        "action": "抽出レイヤの属性テーブル（各点や区画の情報を並べた表）を開き、species、eventDate、year、source、decimalLongitude、decimalLatitude が残っているか確認する。保存ファイルを一度QGISに再追加して開けるか確認する。",
+        "action": "抽出レイヤの属性テーブル（データの表）を開き、species、eventDate、year、source、decimalLongitude、decimalLatitude が残っているか確認する。保存ファイルを一度QGISに再追加して開けるか確認する。",
         "check": "海域点が残り、属性列が消えていない。次工程のRからファイルが見える。",
         "trouble": "沿岸・汽水・小島周辺では海域ポリゴンによる誤判定がありうる。教材では完全な海陸判定とみなさない。",
         "code": "file.exists(\"bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine.gpkg\")",
         "ai_prompt": "海域抽出済みGeoPackageの属性列、件数、座標系、再読み込みを確認したいです。QGISでの操作と、必要ならRでの確認コードを教えてください。",
-        "ai_action": "保存したGeoPackageを再びQGISで開き、属性テーブル（各点や区画の情報を並べた表）の件数と必要な列を確認する。"
+        "ai_action": "保存したGeoPackageを再びQGISで開き、属性テーブル（データの表）の件数と必要な列を確認する。"
       }
     ]
   },
@@ -240,7 +240,7 @@
       {
         "heading": "海域データをRで読む",
         "action": "START_HERE.html が入っているフォルダを作業場所にして、海域GeoPackageが存在することを確認してから02_marine_qc.Rを実行する。GBIFのログイン設定は不要。 これは参考スクリプトを使う場合の説明。AI生成コードなら同じ設定に相当する部分を確認する。",
-        "check": "Marine records: 150,021 が歴史的入力での目安。Consoleに欠損や分類群別の集計が出る。",
+        "check": "Marine records: 150,021 が配布データでの目安。Consoleに欠損や分類群別の集計が出る。",
         "trouble": "cannot open 等のエラーではgetwd()とファイル名を確認。別名のデータならスクリプトのMARINE_GPKGを修正する。",
         "code": "file.exists(\"bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine.gpkg\")\nsource(\"scripts/02_marine_qc.R\")",
         "ai_prompt": "海域GeoPackage bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine.gpkg をRで読み、元データを残したまま欠損、種名、年、座標、反復記録を診断するコードをください。",
@@ -248,7 +248,7 @@
       },
       {
         "heading": "欠損と反復記録の結果を読む",
-        "action": "Consoleの Missing values after normalization、Duplicate removal summary を確認する。文字として入力された NAを欠損へ戻し、eventDateの4桁から年を補うし、種・年がある記録に限定する。同じ種・座標・年の記録を1件にまとめる。",
+        "action": "Consoleの Missing values after normalization、Duplicate removal summary を確認する。文字として入力された NAを欠損へ戻し、eventDateの4桁から年を補い、種・年がある記録に限定する。同じ種・座標・年の記録を1件にまとめる。",
         "check": "独立Python監査の目安は種・年で絞った後68,378件、集約後43,050件。",
         "trouble": "同種同座標同年は独立採集でも一致しうる。これは教材用集約で、真の重複判定ではない。数が違う場合は使用したファイル、欠損値の表し方、同一記録とみなす条件を確認する。",
         "code": "",
@@ -266,7 +266,7 @@
       },
       {
         "heading": "底層水温ラスターを準備する",
-        "action": "START_HERE.html が入っているフォルダの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で地図上の範囲とデータ層（バンド）を確認する。ファイルがない場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）をダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。自分で取得する場合はBio-ORACLE公式GUI（https://www.bio-oracle.org/）から取得する。取得条件と再現用のERDDAP設定は docs/bio_oracle_reference.md を参照。",
+        "action": "START_HERE.html が入っているフォルダの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で地図上の範囲とデータ層（バンド）を確認する。ファイルがない場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）をダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。自分で取得する場合はBio-ORACLE公式サイトのダウンロード画面（https://www.bio-oracle.org/）から取得する。取得条件と再現用のERDDAP設定は docs/bio_oracle_reference.md を参照。",
         "check": "表層ではなく底層水温であること、温度単位が°Cであることを確認する。",
         "trouble": "自由集会当時のラスター原本は未回収。教材用に再取得したデータを使用する。欠損値を0に変換しない。ERDDAPの.geotif画像ではなく解析用の水温の数値を保存したGeoTIFFを使用する。",
         "code": "",
@@ -276,7 +276,7 @@
       {
         "heading": "点に温度を付加する",
         "action": "処理ツールボックスで Sample raster values（ラスタ値のサンプリング）を検索。入力点レイヤに整理・確認済みの点、ラスターに底層水温、追加する列の名前の先頭部分に temperature を指定して実行する。必要ならフィールド計算機で数値として扱える temperature1 を作り、取得した温度列を参照する。",
-        "check": "属性テーブル（各点や区画の情報を並べた表）にtemperature1が存在し、海域の点に数値が入る。欠損数も確認する。",
+        "check": "属性テーブル（データの表）にtemperature1が存在し、海域の点に数値が入る。欠損数も確認する。",
         "trouble": "値のない点（NULL）が多い場合はラスター範囲、座標系（CRS）、値のない場所（NoData）、沿岸点を確認する。欠損を0°Cに置き換えない。複数のデータ層（バンド）がある場合は目的の水温の層を使う。",
         "code": "",
         "ai_prompt": "QGISでQC済み出現点にBio-ORACLEの底層水温を付加したいです。Sample raster valuesの操作と、数値列temperature1、欠損値、単位の確認方法を教えてください。",
@@ -284,7 +284,7 @@
       },
       {
         "heading": "次の解析に使うファイルを保存する",
-        "action": "温度付き点レイヤを右クリック→エクスポート→地物の保存。形式GeoPackage、ファイル名はSTART_HERE.html が入っているフォルダの QGIS_checked_temp.gpkg。座標系（CRS）をEPSG:4326にする。保存後Rで読み直し、必須列と温度の要約を確認する。",
+        "action": "温度付き点レイヤを右クリック→エクスポート→地物の保存。形式GeoPackage、保存先は START_HERE.html が入っているフォルダ、ファイル名は QGIS_checked_temp.gpkg。座標系（CRS）をEPSG:4326にする。保存後Rで読み直し、必須列と温度の要約を確認する。",
         "check": "species、decimalLongitude、decimalLatitude、temperature1 が揃い、温度が数値として読める。",
         "trouble": "列名の末尾の数字が違う場合はQGISで正しい列を作る。QGISプロジェクトの保存（.qgz）だけではデータは保存されない。",
         "code": "z <- sf::st_read(\"QGIS_checked_temp.gpkg\", quiet=TRUE)\nsetdiff(c(\"species\",\"decimalLongitude\",\"decimalLatitude\",\"temperature1\"), names(z))\nsummary(z$temperature1)\nsum(is.na(z$temperature1))",
@@ -318,7 +318,7 @@
     "guide": [
       {
         "heading": "入力と設定を確認する",
-        "action": "Rの作業場所がSTART_HERE.html が入っているフォルダであることを確認する。03_cluster_k15.Rを開き、input_file、grid_size=5、min_species=5、k_cluster=15 を確認する。 これは参考スクリプトを使う場合の説明。AI生成コードなら同じ設定に相当する部分を確認する。",
+        "action": "Rの作業場所として START_HERE.html が入っているフォルダを選んでいることを確認する。03_cluster_k15.Rを開き、input_file、grid_size=5、min_species=5、k_cluster=15 を確認する。 これは参考スクリプトを使う場合の説明。AI生成コードなら同じ設定に相当する部分を確認する。",
         "check": "QGIS_checked_temp.gpkgが存在し、前工程の4列が揃う。",
         "trouble": "ファイル名や列のエラーは前工程へ戻って修正。元の条件を変える場合は変更内容を記録する。",
         "code": "file.exists(\"QGIS_checked_temp.gpkg\")",
@@ -371,7 +371,7 @@
       {
         "heading": "解析結果のGeoPackageを追加する",
         "action": "QGISに cluster_grid_5deg_k15.gpkg をドラッグし、レイヤ選択画面が出たら assemblage_clusters を選ぶ。レイヤを右クリックして領域にズーム。",
-        "check": "全球に5°の四角いセルが表示される。属性テーブル（各点や区画の情報を並べた表）にcluster、n_species、n_records、bottom_temperatureがある。",
+        "check": "全球に5°の四角いセルが表示される。属性テーブル（データの表）にcluster、n_species、n_records、bottom_temperatureがある。",
         "trouble": "ファイルがなければ工程05の最後まで実行できているか確認する。元の点レイヤとは別物。",
         "code": "",
         "ai_prompt": "QGISでcluster_grid_5deg_k15.gpkgを開き、assemblage_clustersレイヤを表示したいです。属性と5°セルを確認する操作を教えてください。",
@@ -393,7 +393,7 @@
         "trouble": "色そのものはRとQGISで異なってもよい。セルは海岸線で切り抜かれていないので陸域へのはみ出しはありうる。",
         "code": "",
         "ai_prompt": "QGISのセル属性とRの全球分布図・要約CSVを照合したいです。群番号、種数、水温の確認手順を教えてください。",
-        "ai_action": "識別ツールと属性テーブル（各点や区画の情報を並べた表）でセルを調べ、Rの地図・要約CSVと照合する。"
+        "ai_action": "識別ツールと属性テーブル（データの表）でセルを調べ、Rの地図・要約CSVと照合する。"
       },
       {
         "heading": "プロジェクトを保存する",
