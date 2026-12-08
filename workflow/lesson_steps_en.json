@@ -151,11 +151,11 @@
   {
     "id": "spatial",
     "title": "03 | Spatial inspection and marine filtering in QGIS",
-    "inputs": "Merged CSV and Natural Earth Ocean polygons.",
+    "inputs": "Merged CSV and Natural Earth Ocean polygons (lesson data: environment_data/ne_10m_ocean/ne_10m_ocean.shp).",
     "steps": [
       "Ask AI how to add the merged CSV as a point layer in QGIS, then load it.",
       "Ask AI how to inspect global distribution, attributes and unusual coordinates, then check them visually.",
-      "Ask AI how to obtain Ocean polygons and configure Extract by location, then run the tool in QGIS.",
+      "Load the lesson Ocean polygon, ask AI how to configure Extract by location, then run the tool in QGIS.",
       "Save a marine GeoPackage and ask AI how to verify the point count and fields."
     ],
     "snippets": [],
@@ -182,12 +182,12 @@
       },
       {
         "heading": "Load an Ocean polygon",
-        "action": "Obtain the Ocean polygon from Physical vectors at Natural Earth (https://www.naturalearthdata.com/). Extract the ZIP and keep the .shp and associated files together. Drag the .shp into QGIS. Record the scale (e.g., 1:10m).",
+        "action": "Drag environment_data/ne_10m_ocean/ne_10m_ocean.shp from the lesson root into QGIS. If absent, obtain Ocean v5.1.1 (1:10m) from https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/ and extract it. Keep the .shp and its associated files together.",
         "check": "The Ocean layer appears as polygons covering the world's oceans.",
         "trouble": "Check that you have not selected Land or the Coastline line layer. The exact scale used at the workshop is not confirmed, so record the scale of your new download.",
         "code": "",
-        "ai_prompt": "I want to use the Natural Earth Ocean polygon for marine filtering in QGIS. Show the official download source, how to choose a scale, extract the ZIP and load the layer.",
-        "ai_action": "Download and extract the Natural Earth Ocean polygon, then drag the .shp into QGIS. Record the scale."
+        "ai_prompt": "I want to use the Natural Earth Ocean polygon prepared for this lesson for marine filtering in QGIS. Show me how to load the layer.",
+        "ai_action": "Drag the lesson Ocean polygon (1:10m) into QGIS. If absent, obtain it from the official site."
       },
       {
         "heading": "Extract by location",
@@ -212,11 +212,11 @@
   {
     "id": "qc",
     "title": "04 | Quality control in R and temperature sampling in QGIS",
-    "inputs": "Marine GeoPackage and a Bio-ORACLE bottom-temperature raster.",
+    "inputs": "Marine GeoPackage and the lesson Bio-ORACLE mean bottom-temperature GeoTIFF.",
     "steps": [
       "Ask AI for QC code for marine records. Run it in RStudio and check missing values, years, species names and repeated records.",
       "Ask AI how to load the QC CSV into QGIS and add the points.",
-      "Ask AI how to obtain Bio-ORACLE v3.0 bottom temperature and sample raster values; carry out the QGIS steps.",
+      "Load the lesson Bio-ORACLE v3.0 mean bottom temperature and ask AI how to sample raster values in QGIS.",
       "Ask AI for code to check the temperature field and analysis input. Save QGIS_checked_temp.gpkg and inspect it in R."
     ],
     "snippets": [
@@ -266,12 +266,12 @@
       },
       {
         "heading": "Prepare a bottom-temperature raster",
-        "action": "At Bio-ORACLE (https://www.bio-oracle.org/), select the mean bottom-temperature layer for present-day climate. The reference version is v3.0. Add the downloaded raster to QGIS, then check the variable, units, CRS, extent and bands in Properties → Information.",
+        "action": "Add environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif from the lesson root to QGIS. Bio-ORACLE v3.0, thetao_mean, depthMean, 2010s baseline, 0.05°, EPSG:4326. Check the extent and bands in Properties → Information. If absent, see docs/bio_oracle_reference.md for retrieval instructions.",
         "check": "Confirm that this is bottom rather than surface temperature and that the units are degrees Celsius.",
-        "trouble": "The historical raster and exact variable ID have not been recovered. Record the identifier and retrieval date for your new layer. If a NetCDF shows multiple variables, select the intended one.",
+        "trouble": "The original workshop raster has not been recovered. Use the newly retrieved lesson data. Do not replace missing values with zero; use the numeric GeoTIFF, not ERDDAP's .geotif image export.",
         "code": "",
-        "ai_prompt": "I want to use Bio-ORACLE v3.0 mean bottom temperature for present-day climate in QGIS. Show how to select and download it from the official site and check the variable, units, resolution and CRS. Do not guess unknown filenames.",
-        "ai_action": "Download mean bottom temperature from Bio-ORACLE and open it in QGIS. Record the variable, units, CRS and retrieval date."
+        "ai_prompt": "I want to use the Bio-ORACLE mean bottom-temperature GeoTIFF prepared for this lesson in QGIS. Show me how to load it and check the units, resolution and CRS.",
+        "ai_action": "Open the lesson GeoTIFF in QGIS and check the variable, units and CRS."
       },
       {
         "heading": "Attach temperature to points",
