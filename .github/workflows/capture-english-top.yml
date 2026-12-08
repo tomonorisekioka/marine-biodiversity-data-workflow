@@ -1,0 +1,34 @@
+name: Capture English workshop top
+on:
+  push:
+    branches: [capture-english-top-20261208]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch({headless:true});
+          const page = await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1.5});
+          await page.goto('file://' + process.cwd() + '/en.html');
+          await page.locator('.hero h1').waitFor();
+          await page.evaluate(() => document.fonts.ready);
+          await page.screenshot({path:'workshop_top_en.png'});
+          await browser.close();
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workshop_top_en
+          path: workshop_top_en.png
+          retention-days: 14
