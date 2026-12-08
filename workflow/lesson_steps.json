@@ -6,7 +6,7 @@
     "steps": [
       "AIに環境準備・インストール・作業フォルダの設定方法を聞き、実際に準備する。",
       "AIに2025年のAmphipodaの少量取得スクリプトを出力させる。RStudioで初回だけR Scriptを作り、そこに貼り付け、実行してデータ取得・件数・列名・座標の確認まで進める。",
-      "小規模取得に成功したら、AIに条件を3分類群・2023–2025年へ拡張するよう依頼する。認証情報はAIに貼らない。"
+      "小規模取得に成功したら、AIに条件を3分類群・2023–2025年へ拡張するよう依頼する。ログイン情報はAIに貼らない。"
     ],
     "snippets": [
       {
@@ -24,16 +24,16 @@
     "guide": [
       {
         "heading": "作業フォルダを用意する",
-        "action": "教材ZIPを右クリックして展開する。展開先の benthos_catalogue_draft フォルダを開き、README.md、scripts、workflow が同じ階層にあることを確認する。取得済みデータZIPを利用できる場合は、このフォルダを展開先に指定する。",
-        "check": "scripts/01_acquire_merge.R が存在する。データを展開した場合、bigdata_demo_output が scripts と同じ階層にある。",
-        "trouble": "bigdata_demo_output が二重になっていたら、内側のフォルダを教材ルート直下へ移動する。",
+        "action": "教材のZIPファイルを右クリックして解凍する。解凍してできたフォルダを開き、README.md、scripts、workflow が同じフォルダの中にあることを確認する。取得済みデータZIPを利用できる場合は、解凍したデータのフォルダをここに入れる。",
+        "check": "scripts/01_acquire_merge.R が存在する。データを展開した場合、bigdata_demo_output が scripts と同じフォルダの中にある。",
+        "trouble": "bigdata_demo_output が二重になっていたら、内側のフォルダをSTART_HERE.html が入っているフォルダへ移動する。",
         "code": "",
         "ai_prompt": "RStudioを使います。展開した教材フォルダを作業フォルダにして、元データとスクリプトを分けて保存したいです。初心者向けにフォルダの確認方法を教えてください。",
         "ai_action": "教材を展開したフォルダを開き、README.md と scripts フォルダがあることを確認する。"
       },
       {
         "heading": "R・RStudio・QGISを準備する",
-        "action": "R（https://cran.r-project.org/）をインストールする。RStudio Desktop（任意、https://posit.co/download/rstudio-desktop/）を入れる場合はRの後に導入する。QGISは https://qgis.org/ から入手する。RStudioを起動し、Console欄にコマンドを入力してEnterを押す。",
+        "action": "R（https://cran.r-project.org/）をインストールする。RStudio Desktop（任意、https://posit.co/download/rstudio-desktop/）を入れる場合はRの後に導入する。QGISは https://qgis.org/ から入手する。RStudioを起動し、Console（コードを入力・実行する欄）にコマンドを入力してEnterを押す。",
         "check": "Console に 2 が表示される。QGISを起動すると空の地図画面が開く。",
         "trouble": "RStudioはR本体ではない。Rが見つからない場合はR本体の導入を確認する。",
         "code": "1 + 1\nR.version.string",
@@ -43,26 +43,26 @@
       {
         "heading": "Rの作業場所を指定する",
         "action": "RStudioの Session → Set Working Directory → Choose Directory で、README.mdのあるフォルダを選ぶ。Rのみの場合はsetwd()で同じフォルダを指定する。",
-        "check": "getwd() が教材ルートを示し、file.exists() が TRUE を返す。",
-        "trouble": "Windowsのパスを手入力する場合は / を使用する。ZIP内部を直接作業場所にしない。",
+        "check": "getwd() がSTART_HERE.html が入っているフォルダを示し、file.exists() が TRUE を返す。",
+        "trouble": "Windowsでファイルやフォルダの場所を手入力する場合は / を使用する。ZIPファイルを解凍してから、その中身を使う。",
         "code": "getwd()\nfile.exists(\"scripts/01_acquire_merge.R\")",
         "ai_prompt": "RStudioで教材フォルダを作業ディレクトリに設定したいです。画面操作とgetwd()での確認方法を教えてください。",
-        "ai_action": "RStudioで Session → Set Working Directory → Choose Directory を選び、教材ルートを指定する。Consoleで getwd() を実行する。"
+        "ai_action": "RStudioで Session → Set Working Directory → Choose Directory を選び、START_HERE.html が入っているフォルダを指定する。Consoleで getwd() を実行する。"
       },
       {
-        "heading": "必要なパッケージを導入する",
-        "action": "Consoleで install.packages() を実行する。初回は時間がかかる。完了後、環境確認スクリプトを実行する。",
+        "heading": "Rに必要な追加機能（パッケージ）を入れる",
+        "action": "Consoleで install.packages() を実行する。初回は時間がかかる。完了後、必要な機能が使えるか確認するコードを実行する。",
         "check": "installed がすべて TRUE。rgbif の版が表示される。",
-        "trouble": "sfなどの導入でエラーが出た場合は、まずエラーに書かれたパッケージ名を確認する。rgbif 3.8.5は当時の対象版で、現行版とAPI仕様が異なる場合がある。版を勝手に変更せず確認する。",
+        "trouble": "sfなどの導入でエラーが出た場合は、まずエラーに書かれた追加機能（パッケージ）の名前を確認する。rgbif 3.8.5は当時の対象版で、新しい版ではデータ取得のコードの書き方が異なる場合がある。版を勝手に変更せず確認する。",
         "code": "install.packages(c(\"robis\", \"rgbif\", \"dplyr\", \"readr\", \"sf\", \"ggplot2\", \"stringr\", \"tidyr\", \"vegan\", \"maps\"))\nsource(\"scripts/check_environment.R\")",
         "ai_prompt": "OBIS・GBIFからRでデータ取得する準備をしたいです。robis、rgbifなど必要なパッケージのインストールとバージョン確認のコードを出してください。教材の参照版はrgbif 3.8.5です。 robis、rgbif、dplyr、readr、sf、ggplot2、stringr、tidyr、vegan、mapsを対象にしてください。",
-        "ai_action": "AIにインストール用コードを依頼し、Consoleで実行する。完了後にパッケージ名とバージョンを確認する。"
+        "ai_action": "AIにインストール用コードを依頼し、Consoleで実行する。完了後に追加機能（パッケージ）の名前と版を確認する。"
       },
       {
         "heading": "少量の取得をAIと試す",
-        "action": "メイン手順のAIへの依頼例を好きなAIに送る。提案されたコードを読み、対象がAmphipoda、2025年で、取得上限が小さいことを確認する。最初に作ったR Scriptで必要な範囲を選択して実行する。AIが提案した取得関数の引数は、Rのヘルプ（?robis::occurrence など）で確認する。",
+        "action": "メイン手順のAIへの依頼例を好きなAIに送る。提案されたコードを読み、対象がAmphipoda、2025年で、取得上限が小さいことを確認する。最初に作ったR Scriptで必要な範囲を選択して実行する。AIが提案したデータ取得コードに指定する条件は、Rのヘルプ（?robis::occurrence など）で確認する。",
         "check": "件数、列名、緯度経度を確認できる。0件なら条件や通信を確認する。",
-        "trouble": "AIが大量ダウンロードを提案したら実行せず、少量に限定するよう依頼する。認証情報は貼らない。",
+        "trouble": "AIが大量ダウンロードを提案したら実行せず、少量に限定するよう依頼する。ログイン情報は貼らない。",
         "code": "",
         "ai_prompt": "Rを使って、OBISとGBIFから端脚目（Amphipoda）の2025年の出現データを少量だけ取得したいです。最初にrobisとrgbifのバージョンを確認するコードを示してください。大量ダウンロードは行わず、少量取得・件数・列名・座標の確認・CSV保存まで行うRスクリプトを出してください。RStudio初心者なので実行順序も教えてください。",
         "ai_action": "AIに少量取得用Rコードを依頼する。初回だけ File → New File → R Script を開き、コードを貼り付け、必要な行を選んで Run。"
@@ -72,12 +72,12 @@
   {
     "id": "retrieve",
     "title": "02｜Rで取得・統合",
-    "inputs": "教材ルート、任意の practice_data_v02.zip、または新規取得用GBIF認証。",
+    "inputs": "START_HERE.html が入っているフォルダ、任意の practice_data_v02.zip、または新規取得用GBIFのログイン設定。",
     "steps": [
       "新規取得か練習用データ利用を選ぶ。練習用データを展開して工程03または04から再開できる。",
-      "新規取得ならAIにGBIF認証の設定方法を聞き、認証情報はローカルの.Renvironだけに保存する。",
-      "AIに取得スクリプトを出力させ、RStudioに貼り付けて条件と実行フラグを確認してから実行する。",
-      "取得したファイル名をAIに伝え、統合・QC診断コードを出力させる。RStudioで実行し、CSV/RDSと件数・出典を確認する。"
+      "新規取得ならAIにGBIFのログイン設定の設定方法を聞き、ログイン情報は自分のPC内の.Renvironだけに保存する。",
+      "AIに取得スクリプトを出力させ、RStudioに貼り付けて条件と実行するかどうかの設定を確認してから実行する。",
+      "取得したファイル名をAIに伝え、統合・データの問題点を確認するコードを出力させる。RStudioで実行し、CSV/RDSと件数・出典を確認する。"
     ],
     "snippets": [
       {
@@ -103,9 +103,9 @@
     "guide": [
       {
         "heading": "新規取得か練習用データかを選ぶ",
-        "action": "教材ルート/bigdata_demo_output/ ができていることを確認し、README.md と DATA_LICENSES.md を読む。練習用データを使う場合は01_acquire_merge.Rを実行しない。非商用の練習用データで、水温ラスターは未同梱。",
+        "action": "START_HERE.html が入っているフォルダの中の bigdata_demo_output/ ができていることを確認し、README.md と DATA_LICENSES.md を読む。練習用データを使う場合は01_acquire_merge.Rを実行しない。非商用の練習用データで、水温ラスターは未同梱。",
         "check": "新規取得を選んだ、または bigdata_demo_output/ にCSVかGeoPackageが存在する。",
-        "trouble": "両方FALSEなら練習用ZIPを解凍し、中の bigdata_demo_output フォルダを START_HERE.html が入っているフォルダに入れ直す。フォルダの二重化に注意。新規取得には別コピーを使う。",
+        "trouble": "両方FALSEなら練習用ZIPを解凍し、中の bigdata_demo_output フォルダを START_HERE.html が入っているフォルダに入れ直す。同じ名前のフォルダを二重に作らないようにする。新規取得には別コピーを使う。",
         "code": "file.exists(file.path(\"bigdata_demo_output\", c(\"OBIS_GBIF_Peracarida_2023_2025_raw_merged.csv\", \"OBIS_GBIF_Peracarida_2023_2025_marine.gpkg\")))",
         "ai_prompt": "教材の作業フォルダを確認し、bigdata_demo_outputに統合CSVまたは海域GeoPackageがあるか確認する方法を教えてください。あればどの工程から再開できるか、なければ新規取得の進め方を案内してください。",
         "ai_action": "教材と同じ公開ページから practice_data_v02.zip を入手し、START_HERE.html がある教材フォルダの中に展開する。上のボタンから、統合CSVなら工程03、海域GeoPackageなら工程04へ。GBIF登録は不要。新規取得するなら教材フォルダの別コピーで以下の手順を続ける。"
@@ -117,22 +117,22 @@
         "trouble": "FALSEならファイル名が .Renviron.txt になっていないか、保存・再起動したかを確認する。",
         "code": "file.edit(\"~/.Renviron\")\n# ファイル内に以下の3行を自分の値で記入（Consoleには貼らない）\n# GBIF_USER=\"your_username\"\n# GBIF_PWD=\"your_password\"\n# GBIF_EMAIL=\"your_email@example.com\"\n# 再起動後:\nnzchar(Sys.getenv(c(\"GBIF_USER\", \"GBIF_PWD\", \"GBIF_EMAIL\")))",
         "ai_prompt": "GBIFの大量取得に必要なアカウント設定を教えてください。認証情報はAIに渡さず.Renvironにローカルで保存し、値を表示せず設定済みか確認するRコードもください。",
-        "ai_action": "GBIFに無料登録し、AIの案内に沿って認証情報をローカルの .Renviron に設定する。RStudioを再起動し、Consoleで設定有無だけを確認する。"
+        "ai_action": "GBIFに無料登録し、AIの案内に沿ってログイン情報を自分のPC内の .Renviron に設定する。RStudioを再起動し、Consoleで設定有無だけを確認する。"
       },
       {
-        "heading": "取得条件と実行フラグを確認する",
+        "heading": "取得条件と実行するかどうかの設定を確認する",
         "action": "RStudioで scripts/01_acquire_merge.R を開く。TAXA、START_DATE、END_DATEが3分類群・2023–2025年であることを確認する。新規取得する場合だけ必要な RUN_OBIS_DOWNLOAD / RUN_GBIF_DOWNLOAD を TRUE に変更して保存する。 これは参考スクリプトを使う場合の説明。AI生成コードなら同じ設定に相当する部分を確認する。",
-        "check": "対象条件と出力先 bigdata_demo_output が意図どおり。GBIFの取得リクエストは座標あり・PRESENT・化石除外。",
-        "trouble": "両方の取得フラグがFALSEの場合はローカルファイルだけを使用する。GBIF_LOCAL_INPUTとOBISの3つのCSVを確認する。参考コードの取得部分はrgbif 3.8.5向け。",
+        "check": "対象条件と保存先 bigdata_demo_output が意図どおり。GBIFの取得条件は座標あり・PRESENT・化石除外。",
+        "trouble": "両方の取得するかどうかの設定がFALSEの場合は自分のPCに保存済みのファイルだけを使用する。GBIF_LOCAL_INPUTとOBISの3つのCSVを確認する。参考コードの取得部分はrgbif 3.8.5向け。",
         "code": "",
         "ai_prompt": "OBIS・GBIFからAmphipoda、Isopoda、Tanaidaceaの全球2023–2025年の記録を取得するRスクリプトを作ってください。最初にrobis/rgbifのバージョンを確認してください。GBIFは座標あり・PRESENT・化石除外、元データと出典を保存してください。大量取得は確認してから実行できる設定にしてください。 利用可能な dataset_id、id、datasetKey、gbifID、publishingOrgKey、rightsHolder、license と帰属表示を保持してください。",
         "ai_action": "AIに3分類群・2023–2025年の取得コードを依頼する。条件と保存先を確認し、既存R Scriptに追記する。まだ大量取得は実行しない。"
       },
       {
         "heading": "実行して出力を確認する",
-        "action": "Consoleで source() を実行する。大量取得には待ち時間があり、GBIFはダウンロード準備の完了を待つ。出力ディレクトリを確認し、統合CSVは最初の数行だけをRで読む。",
-        "check": "保存済みスナップショットでは OBIS 40,658件、GBIF 427,106件、統合467,764件。再取得時は件数が変動しうる。",
-        "trouble": "最初のエラーを確認する。GBIFのZIPを使う場合はGBIF_LOCAL_INPUTに実際のパスを指定する。入力不足時は統合を止め、DBや分類群を勝手に省略しない。",
+        "action": "Consoleで source() を実行する。大量取得には待ち時間があり、GBIFはダウンロード準備の完了を待つ。結果の保存先フォルダを確認し、統合CSVは最初の数行だけをRで読む。",
+        "check": "保存済み取得済みのデータでは OBIS 40,658件、GBIF 427,106件、統合467,764件。再取得時は件数が変動しうる。",
+        "trouble": "最初のエラーを確認する。GBIFのZIPを使う場合はGBIF_LOCAL_INPUTに実際のファイルの保存場所と名前を指定する。必要なファイルがない場合は統合を止め、データベースや分類群を勝手に省略しない。",
         "code": "source(\"scripts/01_acquire_merge.R\")\nlist.files(\"bigdata_demo_output\")\nx <- readr::read_csv(\"bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_raw_merged.csv\", n_max=10, show_col_types=FALSE)\nnames(x)\nprint(x)",
         "ai_prompt": "必要なら取得済みファイルの一覧を私に確認してください。OBISとGBIFを統合し、元データを保持し、欠損・学名・日時・重複候補を診断して、QGIS用CSVとRDSを出力するコードをください。列名や型が違う場合の確認手順も教えてください。 統合CSVの出力先は bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_raw_merged.csv、RDSは同じ名前の拡張子違いにしてください。species、scientificName、year、eventDate、source、decimalLongitude、decimalLatitudeおよび利用可能な出典IDを保持してください。 dataset_id、id、datasetKey、gbifID、publishingOrgKey、rightsHolder、license は利用可能な場合は文字列で保持し、元の帰属表示を残してください。",
         "ai_action": "取得コードの必要な範囲を選択して実行し、GBIFの準備完了を待つ。続いてAIに統合コードを依頼し、実行してCSV/RDSを保存する。 配布データを上書きせず、教材フォルダの別コピーで新規取得する。"
@@ -140,7 +140,7 @@
       {
         "heading": "引用情報を保存する",
         "action": "GBIFのダウンロードページでDOIと取得日を保存する。OBISの元RDSとデータセット一覧を保持し、dataset_idに対応する出典を管理する。教材の既存引用台帳は歴史的取得分であり、新規取得分にはそのまま流用しない。",
-        "check": "各DBの取得条件、取得日、出典の対応が追跡できる。",
+        "check": "各データベースの取得条件、取得日、出典の対応が追跡できる。",
         "trouble": "統合CSVだけを残すと元データの列や出典が失われる場合がある。元ファイルを上書きしない。",
         "code": "",
         "ai_prompt": "今回取得したOBISのdataset_idとGBIFダウンロードキー・DOIを保存し、データセットの引用情報を確認するRコードをください。欠損する引用は推測しないで一覧にしてください。",
@@ -165,11 +165,11 @@
       {
         "heading": "統合CSVを点レイヤとして追加する",
         "action": "QGISで Layer → Add Layer → Add Delimited Text Layer（レイヤ→レイヤを追加→区切りテキストレイヤを追加）。統合CSVを選択し、形式CSV、先頭行をフィールド名、ジオメトリ定義をポイント座標にする。XはdecimalLongitude、YはdecimalLatitude、ジオメトリCRSはEPSG:4326（WGS 84）。追加を押す。",
-        "check": "地図上に点が表示され、レイヤを右クリック→属性テーブルで列と件数を確認できる。",
-        "trouble": "点が表示されない場合はレイヤへズーム、区切り文字、X/Yの順序、数値型、CRSを確認する。",
+        "check": "地図上に点が表示され、レイヤを右クリック→属性テーブル（各点や区画の情報を並べた表）で列と件数を確認できる。",
+        "trouble": "点が表示されない場合はレイヤへズーム、区切り文字、X/Yの順序、数値として読み込まれているか、座標系（CRS）を確認する。",
         "code": "",
         "ai_prompt": "QGIS初心者です。統合CSV bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_raw_merged.csvを、X=decimalLongitude、Y=decimalLatitude、EPSG:4326の点レイヤとして追加したいです。メニュー名と確認方法を順番に教えてください。必要ならQGISの版を私に確認してください。",
-        "ai_action": "AIの操作案内に沿って統合CSVを区切りテキストレイヤとして追加する。X=decimalLongitude、Y=decimalLatitude、CRS=EPSG:4326。"
+        "ai_action": "AIの操作案内に沿って統合CSVを区切りテキストレイヤとして追加する。X=decimalLongitude、Y=decimalLatitude、座標系（CRS）=EPSG:4326。"
       },
       {
         "heading": "全球分布を目視する",
@@ -182,30 +182,30 @@
       },
       {
         "heading": "Oceanポリゴンを読み込む",
-        "action": "教材ルートの environment_data/ne_10m_ocean/ne_10m_ocean.shp をQGISにドラッグする。未配置の場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）をダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。自分で取得する場合はNatural Earthの公式ページ（https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/）から1:10m Ocean v5.1.1を取得・展開する。.shpと関連ファイルは同じフォルダに保持する。",
+        "action": "START_HERE.html が入っているフォルダの environment_data/ne_10m_ocean/ne_10m_ocean.shp をQGISにドラッグする。ファイルがない場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）をダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。自分で取得する場合はNatural Earthの公式ページ（https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/）から1:10m Ocean v5.1.1を取得・展開する。.shpと関連ファイルは同じフォルダに保持する。",
         "check": "Oceanレイヤがポリゴンとして表示され、全球の海域を覆う。",
         "trouble": "LandやCoastlineのラインを選んでいないか確認。当時使用したOceanの縮尺は未確定なので、再取得時の縮尺を記録する。",
         "code": "",
         "ai_prompt": "教材に用意したNatural EarthのOceanポリゴンをQGISで海域抽出に使いたいです。読み込み方法を教えてください。",
-        "ai_action": "教材データのOceanポリゴン（1:10m）をQGISへドラッグする。未配置の場合はSTART_HERE.htmlの環境データZIPをダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。"
+        "ai_action": "教材データのOceanポリゴン（1:10m）をQGISへドラッグする。ファイルがない場合はSTART_HERE.htmlの環境データZIPをダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。"
       },
       {
         "heading": "場所による抽出を実行する",
         "action": "処理→ツールボックスを開き、Extract by location（場所による抽出）を検索。入力レイヤに出現点、比較レイヤにOcean、空間条件に intersect（交差）を指定。出力をファイルに保存し、bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine.gpkg を指定する。実行する。",
         "check": "抽出結果は点レイヤ。保存済みデータでは150,021点。再取得や縮尺変更で異なりうる。",
-        "trouble": "結果が0件なら入力・比較の指定順、CRS、Oceanのジオメトリを確認する。元の統合CSVを上書きしない。",
+        "trouble": "結果が0件なら入力・比較の指定順、座標系（CRS）、Oceanの図形の形が正しいか確認する。元の統合CSVを上書きしない。",
         "code": "",
         "ai_prompt": "QGISで出現点をOceanポリゴンと交差するものだけに抽出し、bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine.gpkgに保存したいです。処理ツールの設定項目と結果の確認方法を教えてください。",
         "ai_action": "処理ツールボックスの「場所による抽出」で、出現点とOceanの交差を指定し、結果をGeoPackageとして保存する。"
       },
       {
         "heading": "保存結果を点検する",
-        "action": "抽出レイヤの属性テーブルを開き、species、eventDate、year、source、decimalLongitude、decimalLatitude が残っているか確認する。保存ファイルを一度QGISに再追加して開けるか確認する。",
+        "action": "抽出レイヤの属性テーブル（各点や区画の情報を並べた表）を開き、species、eventDate、year、source、decimalLongitude、decimalLatitude が残っているか確認する。保存ファイルを一度QGISに再追加して開けるか確認する。",
         "check": "海域点が残り、属性列が消えていない。次工程のRからファイルが見える。",
         "trouble": "沿岸・汽水・小島周辺では海域ポリゴンによる誤判定がありうる。教材では完全な海陸判定とみなさない。",
         "code": "file.exists(\"bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine.gpkg\")",
         "ai_prompt": "海域抽出済みGeoPackageの属性列、件数、座標系、再読み込みを確認したいです。QGISでの操作と、必要ならRでの確認コードを教えてください。",
-        "ai_action": "保存したGeoPackageを再びQGISで開き、属性テーブルの件数と必要な列を確認する。"
+        "ai_action": "保存したGeoPackageを再びQGISで開き、属性テーブル（各点や区画の情報を並べた表）の件数と必要な列を確認する。"
       }
     ]
   },
@@ -214,8 +214,8 @@
     "title": "04｜Rで品質管理、QGISで水温付加",
     "inputs": "海域GeoPackage、教材データのBio-ORACLE底層平均水温GeoTIFF。",
     "steps": [
-      "AIに海域データのQCコードを依頼し、RStudioで実行して欠損・年・種名・反復記録を確認する。",
-      "AIにQC済みCSVのQGISへの読み込み方法を聞き、点レイヤを追加する。",
+      "AIに海域データのデータの品質を確認するコードを依頼し、RStudioで実行して欠損・年・種名・反復記録を確認する。",
+      "AIに整理・確認済みのCSVのQGISへの読み込み方法を聞き、点レイヤを追加する。",
       "教材データのBio-ORACLE v3.0底層平均水温をQGISに読み込み、AIにラスタ値サンプリング方法を聞いて操作する。",
       "AIに水温列と解析入力の確認コードを依頼し、QGIS_checked_temp.gpkgを保存してRで確認する。"
     ],
@@ -239,7 +239,7 @@
     "guide": [
       {
         "heading": "海域データをRで読む",
-        "action": "教材ルートを作業場所にして、海域GeoPackageが存在することを確認してから02_marine_qc.Rを実行する。GBIF認証は不要。 これは参考スクリプトを使う場合の説明。AI生成コードなら同じ設定に相当する部分を確認する。",
+        "action": "START_HERE.html が入っているフォルダを作業場所にして、海域GeoPackageが存在することを確認してから02_marine_qc.Rを実行する。GBIFのログイン設定は不要。 これは参考スクリプトを使う場合の説明。AI生成コードなら同じ設定に相当する部分を確認する。",
         "check": "Marine records: 150,021 が歴史的入力での目安。Consoleに欠損や分類群別の集計が出る。",
         "trouble": "cannot open 等のエラーではgetwd()とファイル名を確認。別名のデータならスクリプトのMARINE_GPKGを修正する。",
         "code": "file.exists(\"bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine.gpkg\")\nsource(\"scripts/02_marine_qc.R\")",
@@ -248,48 +248,48 @@
       },
       {
         "heading": "欠損と反復記録の結果を読む",
-        "action": "Consoleの Missing values after normalization、Duplicate removal summary を確認する。文字列NAを欠損へ戻し、eventDateの4桁から年を補完し、種・年がある記録に限定する。同じ種・座標・年の記録を1件にまとめる。",
+        "action": "Consoleの Missing values after normalization、Duplicate removal summary を確認する。文字として入力された NAを欠損へ戻し、eventDateの4桁から年を補うし、種・年がある記録に限定する。同じ種・座標・年の記録を1件にまとめる。",
         "check": "独立Python監査の目安は種・年で絞った後68,378件、集約後43,050件。",
-        "trouble": "同種同座標同年は独立採集でも一致しうる。これは教材用集約で、真の重複判定ではない。数が違う場合は入力・欠損表記・キーを確認する。",
+        "trouble": "同種同座標同年は独立採集でも一致しうる。これは教材用集約で、真の重複判定ではない。数が違う場合は使用したファイル、欠損値の表し方、同一記録とみなす条件を確認する。",
         "code": "",
         "ai_prompt": "文字列NAの欠損化、eventDateから年補完、種・年欠損除外、同種・同座標・同年の集約を行うRコードをください。各段階の件数と除外理由を表示し、集約が真の重複判定ではないことも説明してください。QC済みCSV/RDSを別名で保存してください。 CSVは bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine_species_deduplicated.csv、RDSは同名の拡張子違いに保存し、座標・種名・出典を保持してください。",
-        "ai_action": "AIに欠損整理・年補完・種レベルへの限定・同種同座標同年の集約コードを依頼し、実行してQC済みCSV/RDSを保存する。"
+        "ai_action": "AIに欠損整理・年を補う処理・種レベルへの限定・同種同座標同年の集約コードを依頼し、実行して整理・確認済みのCSV/RDSを保存する。"
       },
       {
-        "heading": "QC済みCSVを再びQGISに入れる",
+        "heading": "整理・確認済みのCSVを再びQGISに入れる",
         "action": "工程03と同じ区切りテキストレイヤ追加で、下記CSVを選択する。X=decimalLongitude、Y=decimalLatitude、EPSG:4326を指定する。",
-        "check": "QC済み点が表示され、speciesと座標が残っている。",
+        "check": "整理・確認済みの点が表示され、speciesと座標が残っている。",
         "trouble": "CSVのファイル名は marine_species_deduplicated.csv で終わる。元のraw_merged.csvと取り違えない。",
         "code": "file.exists(\"bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine_species_deduplicated.csv\")",
         "ai_prompt": "QC済みCSV bigdata_demo_output/OBIS_GBIF_Peracarida_2023_2025_marine_species_deduplicated.csvをQGISに点レイヤとして追加したいです。座標列とEPSG:4326を設定し、欠損や件数を確認する操作を教えてください。",
-        "ai_action": "QC済みCSVを工程03と同じ方法で点レイヤとして追加する。"
+        "ai_action": "整理・確認済みのCSVを工程03と同じ方法で点レイヤとして追加する。"
       },
       {
         "heading": "底層水温ラスターを準備する",
-        "action": "教材ルートの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で範囲とバンドを確認する。未配置の場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）をダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。自分で取得する場合はBio-ORACLE公式GUI（https://www.bio-oracle.org/）から取得する。取得条件と再現用のERDDAP設定は docs/bio_oracle_reference.md を参照。",
+        "action": "START_HERE.html が入っているフォルダの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で地図上の範囲とデータ層（バンド）を確認する。ファイルがない場合は環境データZIP（https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip）をダウンロードして解凍し、中の environment_data フォルダを START_HERE.html が入っているフォルダに入れる。自分で取得する場合はBio-ORACLE公式GUI（https://www.bio-oracle.org/）から取得する。取得条件と再現用のERDDAP設定は docs/bio_oracle_reference.md を参照。",
         "check": "表層ではなく底層水温であること、温度単位が°Cであることを確認する。",
-        "trouble": "自由集会当時のラスター原本は未回収。教材用に再取得したデータを使用する。欠損値を0に変換しない。ERDDAPの.geotif画像ではなく解析用の実数値GeoTIFFを使用する。",
+        "trouble": "自由集会当時のラスター原本は未回収。教材用に再取得したデータを使用する。欠損値を0に変換しない。ERDDAPの.geotif画像ではなく解析用の水温の数値を保存したGeoTIFFを使用する。",
         "code": "",
         "ai_prompt": "教材に用意したBio-ORACLEの底層平均水温GeoTIFFをQGISで使いたいです。読み込みと単位・解像度・座標系の確認方法を教えてください。",
-        "ai_action": "教材データのGeoTIFFをQGISで開き、変数・単位・CRSを確認する。 未配置の場合はSTART_HERE.htmlの環境データZIPを使用する。"
+        "ai_action": "教材データのGeoTIFFをQGISで開き、変数・単位・座標系（CRS）を確認する。 ファイルがない場合はSTART_HERE.htmlの環境データZIPを使用する。"
       },
       {
         "heading": "点に温度を付加する",
-        "action": "処理ツールボックスで Sample raster values（ラスタ値のサンプリング）を検索。入力点レイヤにQC済み点、ラスターに底層水温、出力列の接頭辞に temperature を指定して実行する。必要ならフィールド計算機で数値型の temperature1 を作り、取得した温度列を参照する。",
-        "check": "属性テーブルにtemperature1が存在し、海域の点に数値が入る。欠損数も確認する。",
-        "trouble": "NULLが多い場合はラスター範囲、CRS、NoData、沿岸点を確認する。欠損を0°Cに置き換えない。複数バンドの場合は意図したバンドを使う。",
+        "action": "処理ツールボックスで Sample raster values（ラスタ値のサンプリング）を検索。入力点レイヤに整理・確認済みの点、ラスターに底層水温、追加する列の名前の先頭部分に temperature を指定して実行する。必要ならフィールド計算機で数値として扱える temperature1 を作り、取得した温度列を参照する。",
+        "check": "属性テーブル（各点や区画の情報を並べた表）にtemperature1が存在し、海域の点に数値が入る。欠損数も確認する。",
+        "trouble": "値のない点（NULL）が多い場合はラスター範囲、座標系（CRS）、値のない場所（NoData）、沿岸点を確認する。欠損を0°Cに置き換えない。複数のデータ層（バンド）がある場合は目的の水温の層を使う。",
         "code": "",
         "ai_prompt": "QGISでQC済み出現点にBio-ORACLEの底層水温を付加したいです。Sample raster valuesの操作と、数値列temperature1、欠損値、単位の確認方法を教えてください。",
-        "ai_action": "処理ツールボックスの「ラスタ値のサンプリング」でQC済み点に底層水温を付加する。temperature1 を数値列として確認する。"
+        "ai_action": "処理ツールボックスの「ラスタ値のサンプリング」で整理・確認済みの点に底層水温を付加する。temperature1 を数値列として確認する。"
       },
       {
-        "heading": "解析入力を保存する",
-        "action": "温度付き点レイヤを右クリック→エクスポート→地物の保存。形式GeoPackage、ファイル名は教材ルート直下の QGIS_checked_temp.gpkg。CRSをEPSG:4326にする。保存後Rで読み直し、必須列と温度の要約を確認する。",
+        "heading": "次の解析に使うファイルを保存する",
+        "action": "温度付き点レイヤを右クリック→エクスポート→地物の保存。形式GeoPackage、ファイル名はSTART_HERE.html が入っているフォルダの QGIS_checked_temp.gpkg。座標系（CRS）をEPSG:4326にする。保存後Rで読み直し、必須列と温度の要約を確認する。",
         "check": "species、decimalLongitude、decimalLatitude、temperature1 が揃い、温度が数値として読める。",
-        "trouble": "列名の末尾が違う場合はQGISで正しい列を作る。QGISプロジェクトの保存（.qgz）だけではデータは保存されない。",
+        "trouble": "列名の末尾の数字が違う場合はQGISで正しい列を作る。QGISプロジェクトの保存（.qgz）だけではデータは保存されない。",
         "code": "z <- sf::st_read(\"QGIS_checked_temp.gpkg\", quiet=TRUE)\nsetdiff(c(\"species\",\"decimalLongitude\",\"decimalLatitude\",\"temperature1\"), names(z))\nsummary(z$temperature1)\nsum(is.na(z$temperature1))",
         "ai_prompt": "水温付加済み点をQGIS_checked_temp.gpkgとして保存し、Rでspecies、decimalLongitude、decimalLatitude、temperature1が存在するか確認するコードをください。温度の欠損と範囲も表示してください。",
-        "ai_action": "温度付き点を教材ルートに QGIS_checked_temp.gpkg として保存する。AIに確認コードを依頼しConsoleで実行する。"
+        "ai_action": "温度付き点をSTART_HERE.html が入っているフォルダに QGIS_checked_temp.gpkg として保存する。AIに確認コードを依頼しConsoleで実行する。"
       }
     ]
   },
@@ -318,7 +318,7 @@
     "guide": [
       {
         "heading": "入力と設定を確認する",
-        "action": "Rの作業場所が教材ルートであることを確認する。03_cluster_k15.Rを開き、input_file、grid_size=5、min_species=5、k_cluster=15 を確認する。 これは参考スクリプトを使う場合の説明。AI生成コードなら同じ設定に相当する部分を確認する。",
+        "action": "Rの作業場所がSTART_HERE.html が入っているフォルダであることを確認する。03_cluster_k15.Rを開き、input_file、grid_size=5、min_species=5、k_cluster=15 を確認する。 これは参考スクリプトを使う場合の説明。AI生成コードなら同じ設定に相当する部分を確認する。",
         "check": "QGIS_checked_temp.gpkgが存在し、前工程の4列が揃う。",
         "trouble": "ファイル名や列のエラーは前工程へ戻って修正。元の条件を変える場合は変更内容を記録する。",
         "code": "file.exists(\"QGIS_checked_temp.gpkg\")",
@@ -335,10 +335,10 @@
         "ai_action": "AIに群集解析コードを依頼し、既存R Scriptに追記して実行する。図・CSV・RDS・GeoPackageを保存する。"
       },
       {
-        "heading": "生成ファイルと結果を読む",
-        "action": "教材ルートで樹形図、全球分布図、水温箱ひげ図、要約CSV、RDS、GeoPackageを確認する。樹形図は群集の非類似度、地図は15群の分布、箱ひげ図はセル内水温中央値の群間分布を示す。",
+        "heading": "作成したファイルと結果を見る",
+        "action": "START_HERE.html が入っているフォルダで樹形図、全球分布図、水温箱ひげ図、要約CSV、RDS、GeoPackageを確認する。樹形図は群集の非類似度、地図は15群の分布、箱ひげ図はセル内水温中央値の群間分布を示す。",
         "check": "cluster_summary_k15.csv に15群の要約があり、n_gridsの合計が使用グリッド数と一致する。水温欠損の群は箱ひげ図に出ない場合がある。",
-        "trouble": "温度が全部NAなら工程04に戻る。画像が生成されない場合はConsoleの最初のエラーを確認する。再実行は出力を上書きするので必要なら退避する。",
+        "trouble": "温度が全部NAなら工程04に戻る。画像が生成されない場合はConsoleの最初のエラーを確認する。もう一度実行すると結果が上書きされるので、必要なら別の場所にコピーしておく。",
         "code": "s <- read.csv(\"cluster_summary_k15.csv\")\nprint(s)\nsum(s$n_grids)\nlist.files(pattern=\"^(fig_cluster|cluster_)\")",
         "ai_prompt": "生成した樹形図・全球分布図・水温箱ひげ図・要約CSVを確認したいです。出力の読み方、15群の確認方法、異常な結果を見つけるRコードを教えてください。",
         "ai_action": "生成された図を開き、AIに確認コードを依頼してConsoleで実行する。クラスター別セル数と水温欠損を確認する。"
@@ -371,7 +371,7 @@
       {
         "heading": "解析結果のGeoPackageを追加する",
         "action": "QGISに cluster_grid_5deg_k15.gpkg をドラッグし、レイヤ選択画面が出たら assemblage_clusters を選ぶ。レイヤを右クリックして領域にズーム。",
-        "check": "全球に5°の四角いセルが表示される。属性テーブルにcluster、n_species、n_records、bottom_temperatureがある。",
+        "check": "全球に5°の四角いセルが表示される。属性テーブル（各点や区画の情報を並べた表）にcluster、n_species、n_records、bottom_temperatureがある。",
         "trouble": "ファイルがなければ工程05の最後まで実行できているか確認する。元の点レイヤとは別物。",
         "code": "",
         "ai_prompt": "QGISでcluster_grid_5deg_k15.gpkgを開き、assemblage_clustersレイヤを表示したいです。属性と5°セルを確認する操作を教えてください。",
@@ -384,7 +384,7 @@
         "trouble": "同じ色なら値の列と分類ボタンを確認。余分な「その他」カテゴリは実データの群数とは別。",
         "code": "",
         "ai_prompt": "QGISでcluster列により15群をカテゴリ分類して色分けしたいです。初心者向けにメニューの操作順と凡例の確認方法を教えてください。",
-        "ai_action": "AIの案内に沿ってシンボロジをカテゴリ分類に変更し、cluster列を指定して色分けする。"
+        "ai_action": "AIの案内に沿ってシンボロジ（地図の色や記号の設定）をカテゴリ分類に変更し、cluster列を指定して色分けする。"
       },
       {
         "heading": "地図と解析図を照合する",
@@ -393,13 +393,13 @@
         "trouble": "色そのものはRとQGISで異なってもよい。セルは海岸線で切り抜かれていないので陸域へのはみ出しはありうる。",
         "code": "",
         "ai_prompt": "QGISのセル属性とRの全球分布図・要約CSVを照合したいです。群番号、種数、水温の確認手順を教えてください。",
-        "ai_action": "識別ツールと属性テーブルでセルを調べ、Rの地図・要約CSVと照合する。"
+        "ai_action": "識別ツールと属性テーブル（各点や区画の情報を並べた表）でセルを調べ、Rの地図・要約CSVと照合する。"
       },
       {
         "heading": "プロジェクトを保存する",
-        "action": "Project→Save Asで教材ルートに作業用.qgzを保存する。必要ならレイアウトで地図と凡例を作る。元GeoPackageも残す。",
+        "action": "Project→Save AsでSTART_HERE.html が入っているフォルダに作業用.qgzを保存する。必要ならレイアウトで地図と凡例を作る。元GeoPackageも残す。",
         "check": "QGISを閉じて.qgzを開き直してもレイヤが表示される。",
-        "trouble": ".qgzは参照先データを内包するとは限らない。別PCに移すときは関連データも同じ構成で保持する。",
+        "trouble": ".qgzは地図の元データが入っているとは限らない。別PCに移すときは関連データも同じ構成で保持する。",
         "code": "",
         "ai_prompt": "QGISプロジェクトを.qgzで保存し、元GeoPackageと一緒に管理したいです。保存と再読み込みの手順を教えてください。",
         "ai_action": "プロジェクトを .qgz として保存する。GeoPackageも残し、閉じて開き直す。"
