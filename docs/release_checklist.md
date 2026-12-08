@@ -9,6 +9,7 @@
 
 - [x] Revised lesson uses a prepared numeric Bio-ORACLE GeoTIFF (verified 7200 × 3600, 0.05°, EPSG:4326, Float32, NoData=-9999; SHA-256 recorded in `bio_oracle_reference.md`). The Japanese and English stage 03/04 guides and embedded lesson data agree.
 - [x] Prepared `lesson_environment_data.zip` (47,503,568 bytes; SHA-256 `fe44807f715617ff07136052aae1fae1dbcabe4f41d0e30c5a872bdfcb8ff0d7`) with both required layers and source notices. ZIP integrity, paths, CRS, raster checksum, and Natural Earth Ocean v5.1.1 verified. The original Ocean geometry has a ring self-intersection; the setup guide documents the QGIS repair workaround.
-- [ ] Attach the combined environmental ZIP to the release or include its contents in the lesson archive. Verify the released archive paths and run stages 03–06 in QGIS/R before marking the release tested.
+- [x] Published [the combined environmental ZIP](https://github.com/tomonorisekioka/marine-biodiversity-data-workflow/releases/download/environment-data-v1.0/lesson_environment_data.zip) under the environment-data-v1.0 release; GitHub reports the expected size and SHA-256 digest.
+- [ ] Run stages 03–06 in QGIS/R before marking the release tested.
 
-The exact historical temperature raster and historical final output figures have not been recovered. The newly prepared raster is a replacement for the revised lesson. Release asset upload remains pending.
+The exact historical temperature raster and historical final output figures have not been recovered. The newly prepared raster is a replacement for the revised lesson. The environmental archive is published; the lesson and optional practice-data release assets remain pending.
