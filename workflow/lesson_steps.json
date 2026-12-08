@@ -266,7 +266,7 @@
       },
       {
         "heading": "底層水温ラスターを準備する",
-        "action": "教材ルートの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で範囲とバンドを確認する。未配置なら出典資料 docs/bio_oracle_reference.md の取得方法を参照する。",
+        "action": "教材ルートの environment_data/BioORACLE_v3_thetao_mean_depthMean_2010.tif をQGISに追加する。Bio-ORACLE v3.0、thetao_mean、depthMean、2010年代のベースライン、0.05°、EPSG:4326。プロパティ→情報で範囲とバンドを確認する。未配置の場合はBio-ORACLE公式GUI（https://www.bio-oracle.org/）から取得する。取得条件と再現用のERDDAP設定は docs/bio_oracle_reference.md を参照。",
         "check": "表層ではなく底層水温であること、温度単位が°Cであることを確認する。",
         "trouble": "自由集会当時のラスター原本は未回収。教材用に再取得したデータを使用する。欠損値を0に変換しない。ERDDAPの.geotif画像ではなく解析用の実数値GeoTIFFを使用する。",
         "code": "",
