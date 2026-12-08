@@ -16618,7 +16618,7 @@ function readableInline(parent,text,linkData=false){
   const v=m[0];if(v===lessonZip||(linkData&&v==="教材データ")){
    const a=el('a',v===lessonZip?downloadTitle:v,parent);a.href=lessonZip;a.target='_blank';a.rel='noopener';a.title=downloadTitle;a.className='lesson-data-link';
   }else if(v.startsWith('https://')){
-   const a=el('a',v,parent);a.href=v;a.target='_blank';a.rel='noopener';a.className='lesson-source-link';
+   const clean=v.replace(/[.,;:!?]+$/,'');const a=el('a',clean,parent);a.href=clean;a.target='_blank';a.rel='noopener';a.className='lesson-source-link';if(clean.length<v.length)parent.append(document.createTextNode(v.slice(clean.length)));
   }else if(v==="教材データ")parent.append(document.createTextNode(v));
   else{const token=el('span',v,parent);token.className='lesson-file-token';}
   end=m.index+v.length;
